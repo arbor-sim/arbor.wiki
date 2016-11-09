@@ -1,4 +1,4 @@
-Related to work on issue #64, how can we well represent symbolic descriptions of ODEs as described by NMODL `DERIVATIVE` or `KINETIC` blocks, or by our as yet hypothetical alternative mechanism description language?
+Related to work on issue [#64](/eth-cscs/nestmc-proto/issues/64), how can we well represent symbolic descriptions of ODEs as described by NMODL `DERIVATIVE` or `KINETIC` blocks, or by our as yet hypothetical alternative mechanism description language?
 
 Symbolic manipulation tasks:
 * identification of a system of ODEs as being linear or diagonal;
