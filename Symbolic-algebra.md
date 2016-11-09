@@ -24,7 +24,10 @@ These seem to constitute the majority: [GiNaC](www.ginac.de), [CoCoA](http://coc
 * [Axiom](http://axiom-developer.org) has a modified BSD license (refer to the [`readme` on GitHub](https://github.com/daly/axiom)). It's very large, and has a long history. Embedding/linking would have to done via [Embedded Common Lisp (ECL)](https://common-lisp.net/project/ecl/), or via communication with an external process.
 * [FriCAS](https://sourceforge.net/projects/fricas/) is an actively maintained fork of Axiom, and also appears to be under a [modified BSD license](https://sourceforge.net/p/fricas/code/HEAD/tree/releases/1.3.0/license/LICENSE.AXIOM). Same caveats apply.
 * [Reduce](http://www.reduce-algebra.com/) also has a [modified BSD license](http://www.reduce-algebra.com/license.htm); it can run under Codemist Standard Lisp (included in the distribution) which apparently is suitable for linking with C.
-* [Symengine](https://github.com/symengine/symengine) is under the Trilinos BSD license. It is native C++, but API documentation is very scant. Fairly large distribution at circa 120k lines, 75k in library proper.
+
+### MIT-licensed packages
+
+* [Symengine](https://github.com/symengine/symengine) (note the use a reference-counted pointer implementation from Trilinos which is under the BSD license). It is native C++, but API documentation is very scant. Fairly large distribution at circa 120k lines, 75k in library proper.
 
 ## Roll our own
 
