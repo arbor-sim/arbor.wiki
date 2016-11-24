@@ -198,3 +198,63 @@ int main() {
     run_jacobian();
 }
 ```
+
+Output from above code:
+```
+
+run_lintest
+===
+
+adot: -a*f1 + b*r1
+adot_rate: -a*f1(v) + b*r1(v)
+bdot: a*f1 - b*f2 - b*r1 + c*r2
+bdot_rate: a*f1(v) - b*f2(v) - b*r1(v) + c*r2(v)
+cdot: b*f2 - c*r2
+cdot_rate: b*f2(v) - c*r2(v)
+
+∂²bdot/∂a∂a: 0
+∂²bdot/∂a∂b: 0
+∂²bdot/∂a∂c: 0
+∂²bdot/∂b∂b: 0
+∂²bdot/∂b∂c: 0
+∂²bdot/∂c∂c: 0
+
+adot: -a*f1 + b*r1
+adot_rate: -a*f1(v) + b*r1(v)
+bdot: a*f1 - b*f2 - b*r1 + c*r2
+bdot_rate: a*f1(v) - b*r1(v) + c*r2(v) - (E**v*sin(a)**2 + E**v*cos(a)**2)*b
+cdot: b*f2 - c*r2
+cdot_rate: -c*r2(v) + (E**v*sin(a)**2 + E**v*cos(a)**2)*b
+
+∂²bdot/∂a∂a: 0
+∂²bdot/∂a∂b: 0
+∂²bdot/∂a∂c: 0
+∂²bdot/∂b∂b: 0
+∂²bdot/∂b∂c: 0
+∂²bdot/∂c∂c: 0
+
+adot: -a*f1 + b*r1
+adot_rate: -a*f1(v) + b*r1(v)
+bdot: a*f1 - b*f2 - b*r1 + c*r2
+bdot_rate: a*f1(v) - b*(E**v*sin(a)**2 + E**v*sin(a)*cos(a)) - b*r1(v) + c*r2(v)
+cdot: b*f2 - c*r2
+cdot_rate: b*(E**v*sin(a)**2 + E**v*sin(a)*cos(a)) - c*r2(v)
+
+∂²bdot/∂a∂a: -b*(-2*E**v*sin(a)**2 + 2*E**v*cos(a)**2 - 4*E**v*sin(a)*cos(a))
+∂²bdot/∂a∂b: E**v*sin(a)**2 - E**v*cos(a)**2 - 2*E**v*sin(a)*cos(a)
+∂²bdot/∂a∂c: 0
+∂²bdot/∂b∂b: 0
+∂²bdot/∂b∂c: 0
+∂²bdot/∂c∂c: 0
+
+run_jacobian
+===
+[-f1, r1, 0]
+[f1, -f2 - r1, r2]
+[0, f2, -r2]
+
+lu solve for implicit Euler:
+[(a - r1*(-a*f1 + b*(1 - f1) - r2*(1 - f1)*(c*(1 - f1)*(-r1*f1 + (1 - f2 - r1)*(1 - f1)) - f2*(1 - f1)*(-a*f1 + b*(1 - f1)))/(-r2*f2*(1 - f1)**2 + (1 - f1)*(1 - r2)*(-r1*f1 + (1 - f2 - r1)*(1 - f1))))/(-r1*f1 + (1 - f2 - r1)*(1 - f1)))/(1 - f1)]
+[(-a*f1 + b*(1 - f1) - r2*(1 - f1)*(c*(1 - f1)*(-r1*f1 + (1 - f2 - r1)*(1 - f1)) - f2*(1 - f1)*(-a*f1 + b*(1 - f1)))/(-r2*f2*(1 - f1)**2 + (1 - f1)*(1 - r2)*(-r1*f1 + (1 - f2 - r1)*(1 - f1))))/(-r1*f1 + (1 - f2 - r1)*(1 - f1))]
+[(c*(1 - f1)*(-r1*f1 + (1 - f2 - r1)*(1 - f1)) - f2*(1 - f1)*(-a*f1 + b*(1 - f1)))/(-r2*f2*(1 - f1)**2 + (1 - f1)*(1 - r2)*(-r1*f1 + (1 - f2 - r1)*(1 - f1)))]
+```
