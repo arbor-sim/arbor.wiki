@@ -10,7 +10,7 @@ The KPIs are based on measuring the number of features implemented in Arbor, and
 
 At the end of M18: 78
 
-This number doesn't tell much on its own, but if we track it over time, it gives a measure of how quickly features are being added or improved.
+This value is the sum of the values for each system. As new features are (a) added, (b) ported to new systems (c) improved/optimized, the KPI increases. Over time the rate of increase can be used to measure progress in the project.
 
 ### Arbor Feature Portability
 
