@@ -1,6 +1,24 @@
 # Arbor Feature Readiness
 
+## KPIs
+
+We propose two KPIs.
+
+###Arbor Feature Progress
+
+At the end of M18: 78
+
+This number doesn't tell much on its own, but if we track it over time, it gives a measure of how quickly features are being added or improved.
+
+###Arbor Feature Portability
+
+At the end of M18: 8/10 * 100%  = 80%
+
+This measures the proportion of features that have been implemented across all systems. It captures how "performance portable" the Arbor library is across all features.
+
 The KPIs are based on measuring the number of features implemented in Arbor, and the quality of their implementation across key HPC architectures.
+
+## Feature description
 
 Each feature has a status that indicates its readiness on each target system:
 
@@ -47,16 +65,3 @@ Sampling                   |  2 |  2  |   2 |  3     | Flexible method for sampl
 
 This provids a snapshot of the status of the project at the end of M18, based on features that were added/extended in M12-M18.
 With this infrastructure in place, we can now monitor progress month by month for the rest of SGA1 and throughout SGA2.
-
-## KPIs
-
-Here are two KPIs:
-
-Arbor Feature Progress: 78
-
-This number doesn't tell much on its own, but if we track it over time, it gives a measure of how quickly features are being added or improved.
-
-Arbor Feature Portability = 26/30 * 100% = 87%
-Arbor Feature Portability = 8/10 * 100%  = 80%
-
-These attempt to measure current features coverage over all systems. The first takes the sum of the Status column, and divides it by the "perfect" score. The second measures the proportion of features that have been implemented across all systems. 
