@@ -4,13 +4,13 @@
 
 We propose two KPIs.
 
-###Arbor Feature Progress
+### Arbor Feature Progress
 
 At the end of M18: 78
 
 This number doesn't tell much on its own, but if we track it over time, it gives a measure of how quickly features are being added or improved.
 
-###Arbor Feature Portability
+### Arbor Feature Portability
 
 At the end of M18: 8/10 * 100%  = 80%
 
