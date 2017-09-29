@@ -4,6 +4,8 @@
 
 We propose two KPIs.
 
+The KPIs are based on measuring the number of features implemented in Arbor, and the quality of their implementation across key HPC architectures.
+
 ### Arbor Feature Progress
 
 At the end of M18: 78
@@ -16,7 +18,6 @@ At the end of M18: 8/10 * 100%  = 80%
 
 This measures the proportion of features that have been implemented across all systems. It captures how "performance portable" the Arbor library is across all features.
 
-The KPIs are based on measuring the number of features implemented in Arbor, and the quality of their implementation across key HPC architectures.
 
 ## Feature description
 
