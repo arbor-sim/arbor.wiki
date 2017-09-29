@@ -9,6 +9,7 @@ The KPIs are based on measuring the number of features implemented in Arbor, and
 ### Arbor Feature Progress
 
 At the end of M18: 26
+
 Target for M24: 40
 
 This value is the sum of the Status for each feature. As new features are (a) added, (b) ported to new systems (c) improved/optimized, the KPI increases. Over time the rate of increase can be used to measure progress in the project.
@@ -16,6 +17,8 @@ This value is the sum of the Status for each feature. As new features are (a) ad
 ### Arbor Feature Portability
 
 At the end of M18: 80%
+
+Target for M23: 80%
 
 This measures the proportion of features that have been implemented across all systems. It captures how "performance portable" the Arbor library is across all features. It is calculated as the percentage of features that have high-quality implementations on all systems.
 
