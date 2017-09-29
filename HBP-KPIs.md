@@ -11,6 +11,9 @@ Each feature has a status that indicates its readiness on each target system:
 |    2   |   implemented and optimized  |
 |    -   |   not applicable             |
 
+
+A feature is marked not applicable on a system if it does not require a hardware-specific implementation. For example, the online documentation doesn't require a hardware-specific implementation.
+
 We assign an overall "Status" to each feature. The statis is the number of systems on which the feature has a high quality (optimized) implementation (i.e. 1, 2, or 3).
 
 | status |   meaning                    |
@@ -18,7 +21,6 @@ We assign an overall "Status" to each feature. The statis is the number of syste
 |    1   |   implemented on at lease one platform |
 |    2   |   implemented and optimize on all platforms  |
 
-A feature is considered not applicable on a system if it does not require a hardware-specific implementation. For example, the online documentation doesn't require a hardware-specific implementation.
 
 The KPIs are presented for the following systems, which are all based on the same Cray XC40 cabinet and networks, and installed at CSCS:
 
@@ -26,7 +28,7 @@ The KPIs are presented for the following systems, which are all based on the sam
 |--------|------------------------------|
 | mc     |   Daint-mc: Cray XC40 with dual socket 18-core Intel Broadwell CPUs per node.|
 | gpu    |   Daint-gpu: Cray XC40 with a 12-core Intel Haswell CPU and 1 NVIDIA P100 GPU per node.|
-| knl    |   Tave: Cray XC40 with 1 64 KNL socket per node.|
+| knl    |   Tave: Cray XC40 with a 64-core KNL socket per node.|
 
 ## KPI Table                                                                                                                                                                                                        
 
@@ -50,11 +52,11 @@ With this infrastructure in place, we can now monitor progress month by month fo
 
 Here are two KPIs:
 
-Sum of per-system values: 78
+Arbor Feature Progress: 78
 
 This number doesn't tell much on its own, but if we track it over time, it gives a measure of how quickly features are being added or improved.
 
-Portability = 26/30 * 100% = 87%
-Portability = 8/10 * 100%  = 80%
+Arbor Feature Portability = 26/30 * 100% = 87%
+Arbor Feature Portability = 8/10 * 100%  = 80%
 
 These attempt to measure current features coverage over all systems. The first takes the sum of the Status column, and divides it by the "perfect" score. The second measures the proportion of features that have been implemented across all systems. 
