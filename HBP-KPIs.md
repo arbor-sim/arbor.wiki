@@ -10,13 +10,13 @@ The KPIs are based on measuring the number of features implemented in Arbor, and
 
 At the end of M18: 78
 
-This value is the sum of the values for each system. As new features are (a) added, (b) ported to new systems (c) improved/optimized, the KPI increases. Over time the rate of increase can be used to measure progress in the project.
+This value is the sum of the Status for each feature. As new features are (a) added, (b) ported to new systems (c) improved/optimized, the KPI increases. Over time the rate of increase can be used to measure progress in the project.
 
 ### Arbor Feature Portability
 
-At the end of M18: 8/10 * 100%  = 80%
+At the end of M18: 80%
 
-This measures the proportion of features that have been implemented across all systems. It captures how "performance portable" the Arbor library is across all features.
+This measures the proportion of features that have been implemented across all systems. It captures how "performance portable" the Arbor library is across all features. It is calculated as the percentage of features that have high-quality implementations on all systems.
 
 
 ## Feature description
