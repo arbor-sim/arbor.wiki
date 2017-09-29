@@ -8,7 +8,8 @@ The KPIs are based on measuring the number of features implemented in Arbor, and
 
 ### Arbor Feature Progress
 
-At the end of M18: 78
+At the end of M18: 26
+Target for M24: 40
 
 This value is the sum of the Status for each feature. As new features are (a) added, (b) ported to new systems (c) improved/optimized, the KPI increases. Over time the rate of increase can be used to measure progress in the project.
 
