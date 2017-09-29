@@ -6,6 +6,11 @@ We propose two KPIs.
 
 The KPIs are based on measuring the number of features implemented in Arbor, and the quality of their implementation across key HPC architectures.
 
+| KPI                  |  M12-M18 | M24 Target |
+|----------------------|----------|------------|
+| Feature progress     |  26      | 40         |
+| Feature portability  |  80%     | 80%        |
+
 ### Arbor Feature Progress
 
 At the end of M18: 26
