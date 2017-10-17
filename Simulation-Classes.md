@@ -11,6 +11,7 @@ Any particular simulation could be coarsely represented by taking an entry from 
 | Simple      | Uniform         | Random       | Coherent   |
 | Complex     | Small set       | Regular      | Stochastic |
 |             | Highly variable | Structured   |            |
+|             | Pure point      |              |            |
 
 ### Dynamics
 
