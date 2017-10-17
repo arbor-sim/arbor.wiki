@@ -8,8 +8,8 @@ Any particular simulation could be coarsely represented by taking an entry from 
 
 | Dynamics    | Morphologies    | Connectivity | Spiking    |
 |-------------|-----------------|--------------|------------|
-| Simple      | Uniform         | Random       | Coherent   |
-| Complex     | Small set       | Regular      | Stochastic |
+| Simple      | Uniform         | Random       | Regular    |
+| Complex     | Small set       | Regular      | Irregular  |
 |             | Highly variable | Structured   |            |
 |             | Pure point      |              |            |
 
