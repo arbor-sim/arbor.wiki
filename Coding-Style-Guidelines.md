@@ -83,7 +83,7 @@ You can use `using` statements to import individual types or functions from a na
 - only in a function or class scope: don't pollute namespaces
 
 ```
-// bad : now left and right are in this namespace
+// bad: now left and right are in this namespace
 using nest::mc::util::left;
 using nest::mc::util::right;
 
@@ -192,11 +192,11 @@ Constructors member initialisation lists should be as follows:
 // everything goes on one line if clear
 class my_class {
 public:
-    my_class(int a) :
+    my_class(int a):
         a_(a)
     {}
 
-    my_class(int a, int b, int c) :
+    my_class(int a, int b, int c):
         a_(a), b_(b) , c_(c)
     {}
 
@@ -209,7 +209,7 @@ private:
 // use one entry per line if multiple lines needed
 class my_class {
 public:
-    my_class(int a, int o, int p) :
+    my_class(int a, int o, int p):
         apple_(a),
         orange_(o),
         pear_(find_pair_type(p))
@@ -280,13 +280,13 @@ It also avoids some errors when merging with git.
 ```
 
 // ok
-for (auto& v : vector) {
+for (auto& v: vector) {
     // increment the value!
     v++;
 }
 
 // bad
-for (auto& v : vector)
+for (auto& v: vector)
     // increment the value!
     v++;
 ```
@@ -313,12 +313,12 @@ Accords with [K&R style](http://isocpp.github.io/CppCoreGuidelines/CppCoreGuidel
 
 ```
 // ok
-for (auto& v : vector) {
+for (auto& v: vector) {
     v++;
 }
 
 // not ok
-for(auto& v : vector) {
+for(auto& v: vector) {
     v++;
 }
 
@@ -425,7 +425,8 @@ In the following order
 1. C++ standard libary
 2. system C headers (POSIX, kernel interfaces etc.)
 3. external libraries
-4. project headers
+4. public arbor headers
+5. private arbor headers
 
 For example:
 
@@ -442,10 +443,13 @@ For example:
 // externals
 #include <vector/Vector.hpp>
 
-// local project headers
-#include <algorithms/indexes.hpp>
-#include <algorithms/sort.hpp>
-#include <util/optional.hpp>
+// public arbor headers
+#include <arbor/common_types.hpp>
+#include <arbor/simulation.hpp>
+
+// private arbor headers (note we use quotes for private project headers).
+#include "cell_group.hpp"
+#include "util/optional.hpp"
 ```
 
 
