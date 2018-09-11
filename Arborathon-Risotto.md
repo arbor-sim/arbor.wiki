@@ -16,3 +16,8 @@ We'll revise or extend the goals as we go!
 ## GitHub repo
 
 We'll do standard GitHub fork and PR model, but development will be on the `risotto` branch rather than `master`.
+
+## Repository links
+* nest module (for documentation): https://devhub.vr.rwth-aachen.de/VR-Group/nest-streaming-module
+* nesci: https://devhub.vr.rwth-aachen.de/VR-Group/nesci
+* contra: https://devhub.vr.rwth-aachen.de/VR-Group/contra
