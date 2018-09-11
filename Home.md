@@ -6,6 +6,6 @@ Welcome to the nestmc-proto wiki!
 * [[Proposed project source and installation directory layout]] for the Arbor source and post-install packaging.
 
 ## Repository links
-nest module (for documentation): https://devhub.vr.rwth-aachen.de/VR-Group/nest-streaming-module
-nesci: https://devhub.vr.rwth-aachen.de/VR-Group/nesci
-contra: https://devhub.vr.rwth-aachen.de/VR-Group/contra
+* nest module (for documentation): https://devhub.vr.rwth-aachen.de/VR-Group/nest-streaming-module
+* nesci: https://devhub.vr.rwth-aachen.de/VR-Group/nesci
+* contra: https://devhub.vr.rwth-aachen.de/VR-Group/contra
