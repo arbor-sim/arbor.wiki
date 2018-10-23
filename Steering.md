@@ -18,7 +18,7 @@ As these communications will typically be performed asynchronously with respect 
 
 State-changing actions may then require that the simulation be rolled back to this point of context before the delta is applied. This in turn can lead to multiple outputs of the simulation for the same simulation time point, requiring that we add some sort of revision tag to on-line output (sampling, spikes) in order to disambiguate.
 
-NOte: maintaining state for rollback purposes requires infrastructure similar to that needed for both simulation snapshotting and relaxation-scheme based integration for gap junctions.
+Note: maintaining state for rollback purposes requires infrastructure similar to that needed for both simulation snapshotting and relaxation-scheme based integration for gap junctions.
 
 ## Implementation
 
@@ -27,3 +27,6 @@ Options for entry points:
 * Thread-safe interface on the `simulation` object, able to be invoked from other user threads or sampling callbacks.
 * An asynchronous mode for `simulation::run()` that returns a control object for the purposes of steering control.
 
+## Links
+
+* Toward Rigorous Parameterization of Underconstrained Neural Network Models Through Interactive Visualization and Steering of Connectivity Generation: https://www.frontiersin.org/articles/10.3389/fninf.2018.00032/full
