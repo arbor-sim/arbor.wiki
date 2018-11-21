@@ -21,6 +21,22 @@ where m0, h0 control the current changes of nax; m1, h1 control kamt; m2 control
 The Neuron and Julia solutions use the cvode solver from the Sundials package to solve the ODE system.\
 The Arbor solution decouples equation (1) from the rest, making the assumption that the m and h variables are not a function of voltage, to solve equations (2)-(6) exactly. This is a reasonable assumption for small enough time steps.
 
+
 # Gap Junctions
-Arbor handles gap junctions using an implicit method: the voltage of the 2 connected somas is calculated simultaneously in the same procedure. This means that the contribution of the gap junctions is part of equation (1). 
-Neuron handles gap junctions by adding the linear equation of the gap-junction to the tree matrix current balance equations; i.e. it adds a new differential equation to the system of ODEs solved by cvode. 
+Gap Junctions are modeled as a conductance between 2 compartments (somas).
+
+Arbor handles gap junctions using an implicit method: the voltage of the 2 connected somas is calculated simultaneously in the same procedure at every time step. This means that the contribution of the gap junctions is part of equation (1).
+
+Neuron handles gap junctions using one of 2 methods:
+1. Using an explicit method: the current and voltage of the 2 somas are solved separately at every time step; the current of the gap-junction is calculated from the potential difference of the two somas and that current is used as a contribution to the soma currents for the next iteration.
+2. Adding the linear equation of the gap-junction to the tree matrix current balance equations; i.e. adding a new differential equation to the system of ODEs solved by cvode. 
+
+For this exercise we use the second method of gap-junction handling in Neuron.
+
+# Results 
+We present the graphs of the 3 models in Arbor, Neuron and Julia. 
+
+1. Unconnected somas:
+Two identical somas, with nax, kamt, and kdrmt mechanisms; subjected to a continuous current stimulus that is delayed for 10ms for one of the two somas.
+
+
