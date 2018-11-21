@@ -36,7 +36,29 @@ For this exercise we use the second method of gap-junction handling in Neuron.
 # Results 
 We present the graphs of the 3 models in Arbor, Neuron and Julia. 
 
-1. Unconnected somas:
+## Unconnected somas:
 Two identical somas, with nax, kamt, and kdrmt mechanisms; subjected to a continuous current stimulus that is delayed for 10ms for one of the two somas.
 
+![](https://lh5.googleusercontent.com/m3YGY2o1D2eBT-F89QbR8RfdL2658wlHYpoh1BZ5SAvJYsF4BfppRJo20c1Rob7FksW12RScMNs7wA5SqSbhT_9pXg3bu8fVf5-aH_-ujZl6_Aty-NM68aQwow70LtOfU2bZf9C6)
 
+    Zoomed in:
+
+![](https://lh6.googleusercontent.com/RhEEUAmCl7zy7M7ghP3zHiXkO1QWoafN9tBLcstIjnWRs1QMtGfbTuE6JN4eFGm1PkDyEoc0suJYMC0e25cw9fzYce5v_gjFJ0LT7h_J)
+
+## Gap Junction connected somas:
+Two identical somas, with nax, kamt, and kdrmt mechanisms; subjected to a continuous current stimulus that is delayed for 10ms for one of the two somas.
+
+![](https://lh3.googleusercontent.com/cLtwgCEm-YiKfVQMLg2gy3fuBl_WhkpGX3uCueAj8YLKSvO55JxYFGWK3ZmIyqhMDYPHk3X_1XvrTxlnHCVHNlrnhkIlBrc8kLhDX_TH2csxcyJ4OUKQZ2fPD4L0JO6b9a-H7wOg)
+
+    Zoomed in:
+
+![](https://lh4.googleusercontent.com/F-fOvR7NstPK1G2kaf1ghrDqDXe7HBafTqYwmtf3UY7WFu8_5toJjVKcOc7469LD_lQp6U_kLl4lLg2Jt67-RuO6t6THtmMsWV7sDcMk0_mSXcWCo_QTAl7kMRpdFl_oc55yOm_y)
+
+## Gap Junction connected somas - different soma parameters:
+Two somas, with nax, kamt, and kdrmt mechanisms - with different nax properties; subjected to a continuous current stimulus that is delayed for 10ms for one of the two somas.
+
+![](https://lh5.googleusercontent.com/YAsdwprncRcjqNXqbJvhr3H89oASLhixtbj_Y91TX48K6OmuXVR-PosKK72xnfunWagk5hAOcQekoYa769Cwzvw55I_J6kyhVzND3UHjsH4dwUNGjcEK5fH2R3wEfWMvMGRVcAe7)
+
+    Zoomed in:
+
+![](https://lh3.googleusercontent.com/AnKQxEqcLaPRH7j2q7yvGCfz2maXER3qrxxHSM2BvtTPBYun71FdCcBWrKmsFdIfXEsy7T-LhCPgFRI6Z5za3jhaEnNkiwNsiJn7osgaU01SYIWHFEyRHE13rjfieOSIWooRP4kU)
