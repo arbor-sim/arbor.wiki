@@ -47,7 +47,7 @@ Two identical somas, with nax, kamt, and kdrmt mechanisms; subjected to a contin
 
     Zoomed in:
 
-![](https://lh6.googleusercontent.com/RhEEUAmCl7zy7M7ghP3zHiXkO1QWoafN9tBLcstIjnWRs1QMtGfbTuE6JN4eFGm1PkDyEoc0suJYMC0e25cw9fzYce5v_gjFJ0LT7h_J)
+![](https://lh5.googleusercontent.com/254Ls9atj-X9lZT_IPbP645slOTzsryCjNYp2i3PbOpUkoxVoSouLKF6DvSyKCleaxfEeD7lVt5AVnKHIuyO-Ba1kJH6qMMp6gZ7u653L7N9P9z-Uw3ILYi-43Xnx--wnVlM92qf)
 
 ## Gap Junction connected somas:
 Two identical somas, with nax, kamt, and kdrmt mechanisms; subjected to a continuous current stimulus that is delayed for 10ms for one of the two somas.
@@ -56,7 +56,7 @@ Two identical somas, with nax, kamt, and kdrmt mechanisms; subjected to a contin
 
     Zoomed in:
 
-![](https://lh5.googleusercontent.com/254Ls9atj-X9lZT_IPbP645slOTzsryCjNYp2i3PbOpUkoxVoSouLKF6DvSyKCleaxfEeD7lVt5AVnKHIuyO-Ba1kJH6qMMp6gZ7u653L7N9P9z-Uw3ILYi-43Xnx--wnVlM92qf)
+![](https://lh3.googleusercontent.com/D3ChWYloo12sj3k5hk4vRC6TNWE20JnulFlFbZ0UAMKFlU0y_zrCsqY46M6YIIkh0drs_4C67L4t2iAnzbgA_fPak264DGs53AYeniTr)
 
 ## Gap Junction connected somas - different soma parameters:
 Two somas, with nax, kamt, and kdrmt mechanisms - with different nax properties; subjected to a continuous current stimulus that is delayed for 10ms for one of the two somas.
