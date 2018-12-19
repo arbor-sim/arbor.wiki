@@ -25,13 +25,17 @@ The Arbor solution decouples equation (1) from the rest, making the assumption t
 # Gap Junctions
 Gap Junctions are modeled as a conductance between 2 compartments (somas).
 
-Arbor handles gap junctions using an implicit method: the voltage of the 2 connected somas is calculated simultaneously in the same procedure at every time step. This means that the contribution of the gap junctions is part of equation (1).
+Arbor handles gap junctions using one of 2 methods: 
+1. Using an implicit method: the voltage of the 2 connected somas is calculated simultaneously in the same procedure at every time step. This means that the contribution of the gap junctions is part of equation (1).
+2. Using an explicit method: The current and voltage of the 2 somas are solved separately at every time step; the current of the gap-junction is calculated from the potential difference of the two somas and that current is used as a contribution to the soma currents for the next iteration.
 
 Neuron handles gap junctions using one of 2 methods:
-1. Using an explicit method: the current and voltage of the 2 somas are solved separately at every time step; the current of the gap-junction is calculated from the potential difference of the two somas and that current is used as a contribution to the soma currents for the next iteration.
+1. Using an explicit method: Similar to Arbor's explicit method.
 2. Adding the linear equation of the gap-junction to the tree matrix current balance equations; i.e. adding a new differential equation to the system of ODEs solved by cvode. 
 
-For this exercise we use the second method of gap-junction handling in Neuron.
+We have tested all 4 methods in Arbor and Neuron. 
+For Arbor, explicit and implicit methods give very similar results. The results displayed in this document are the results of the implicit method, but the explicit method could have been used with minor changes.   
+For Neuron, the results of using the cvode method match the Julia solution more closely than the explicit method. We use the cvode results in this document. 
 
 # Results 
 We present the graphs of the 3 models in Arbor, Neuron and Julia. 
@@ -52,7 +56,7 @@ Two identical somas, with nax, kamt, and kdrmt mechanisms; subjected to a contin
 
     Zoomed in:
 
-![](https://lh4.googleusercontent.com/F-fOvR7NstPK1G2kaf1ghrDqDXe7HBafTqYwmtf3UY7WFu8_5toJjVKcOc7469LD_lQp6U_kLl4lLg2Jt67-RuO6t6THtmMsWV7sDcMk0_mSXcWCo_QTAl7kMRpdFl_oc55yOm_y)
+![](https://lh5.googleusercontent.com/254Ls9atj-X9lZT_IPbP645slOTzsryCjNYp2i3PbOpUkoxVoSouLKF6DvSyKCleaxfEeD7lVt5AVnKHIuyO-Ba1kJH6qMMp6gZ7u653L7N9P9z-Uw3ILYi-43Xnx--wnVlM92qf)
 
 ## Gap Junction connected somas - different soma parameters:
 Two somas, with nax, kamt, and kdrmt mechanisms - with different nax properties; subjected to a continuous current stimulus that is delayed for 10ms for one of the two somas.
