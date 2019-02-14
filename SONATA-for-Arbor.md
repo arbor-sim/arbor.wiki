@@ -43,11 +43,11 @@ Has to contain at least the following columns:
 
 Other columns that must either be included in the CSV file, or per node in the HDF5 file 
 * **model_type**: one of biophysical, virtual, single_compartment, and point_neuron
-* **model_template**: AFAICT refers to the _Ion channels and synapse models_ file discussed above.
-* **dynamics_params**: AFAICT refers to the _Biophysical neuron channel distribution and composition_ file discussed above. 
-* **morphology**: refers to the morphology file discussed above. 
+* **model_template**: AFAICT refers to the _Ion channels and synapse models_ files discussed above.
+* **dynamics_params**: AFAICT refers to the _Biophysical neuron channel distribution and composition_ files discussed above. 
+* **morphology**: refers to the morphology files discussed above. 
 
-Other defined columns that don't need to be added can be found in the Developer Guide. Extra undefined columns can be added for convenience. 
+Other reserved columns that don't need to be added can be found in the Developer Guide. Extra undefined columns can be added for convenience. 
 
 **2. HDF5 file: full list of nodes**
 
@@ -81,3 +81,64 @@ nodes
 * **node_group_index** : Indicates the index within a node_group that contains all the attributes for a particular node under consideration.
 * **node_id** : Assigns a key to uniquely identify and lookup a node within a population. It is primarily used to specify the source and target of an edge (connection)
 * **node_type_id** : refers to node_type_id from the CSV file previously discussed. 
+
+### Edges: 
+2 files are needed: A CSV file that describes edge types and an HDF5 file that lists all edges and their type and properties.
+
+**1. CSV file: edge types**
+
+Has to contain at least the following columns:  
+* **edge_type_id**: unique edge type id per edge _population_ (refer to developer guide for more info on edge populations)
+* **pop_name**: to identify the edge population  
+
+Optional reserved columns:
+* **model_template**: AFAICT refers to the _Ion channels and synapse models_ files discussed above. Can be NULL.
+* **dynamics_params**: AFAICT refers to the _Biophysical neuron channel distribution and composition_ files discussed above. 
+* **delay**:  Axonal delay when the synaptic event begins relative to a spike from the presynaptic source. Units depend on the application (NEURON: ms).
+* **syn_weight**: Strength of the connection between the source and target nodes. The units depend on the requirements of the target mechanism.
+* **source_pop_name**: population name of the sender node id of a connection.
+* **target_pop_name**: population name of the receiver node id of a connection.
+
+Other reserved columns that don't need to be added can be found in the Developer Guide. Extra undefined columns can be added for convenience. 
+
+**2. HDF5 file: full list of edges**
+
+Structured as follows:  
+```
+edges  
+|_______ population0
+|                  |_________ edge_group_id
+|                  |_________ edge_group_index  
+|                  |_________ edge_id
+|                  |_________ edge_type_id
+|                  |_________ source_node_id
+|                  |_________ target_node_id
+|                  |_________ 0
+|                  |          |_________ dynamics_params
+|                  |          |_________ delay
+|                  |          |_________ etc
+|                  |_________ 1
+|                  |          |_________ model_template
+|                  |_________ 2
+|                  |          |_________ ...
+|                  |_________ ...
+|                  |_________ ...
+|                  |_________ _last group id_
+|                             |_________ ...
+|______ population1  
+|                  |_________ ...
+|______ population2  
+|                  |_________ ...
+|______ etc.  
+```
+* **edge_group_id** : Assigns each edge to a specific group of edges
+* **edge_group_index** : Indicates the index within a edge_group that contains all the attributes for a particular edge under consideration.
+* **edge_id** : Assigns a key to uniquely identify and lookup a edge within a population. It is primarily used to specify the source and target of an edge (connection)
+* **edge_type_id** : refers to edge_type_id from the CSV file previously discussed. 
+* **source_node_id** : Specifies the sender node_id of the connection. The "source_pop_name" attribute of this dataset specifies the name of the source node population in which the node is valid. (**AFAICT**)
+* **target_node_id** : Specifies the receiver node id of the connection. The "target_pop_name" attribute of this dataset specifies the name of the target node population in which the node is valid. (**AFAICT**)
+
+**To Be continued**: 
+* Optional edge indexing
+* The network/circuit config file
+ 
