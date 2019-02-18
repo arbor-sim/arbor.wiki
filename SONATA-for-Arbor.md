@@ -98,6 +98,10 @@ Optional reserved columns:
 * **syn_weight**: Strength of the connection between the source and target nodes. The units depend on the requirements of the target mechanism.
 * **source_pop_name**: population name of the sender node id of a connection.
 * **target_pop_name**: population name of the receiver node id of a connection.
+* **afferent_section_id**: The specific section on the target node where a synapse is placed
+* **afferent_section_pos**:  Given the section of where a synapse is placed on the target node, the position along the length of that section a (normalized to the range [0, 1], where 0 is at the start of the section and 1 is at the end of the section).
+* **efferent_section_id**: Same as afferent_section_id, but for source node.
+* **efferent_section_pos**: Same as afferent_section_pos, but for source node.
 
 Other reserved columns that don't need to be added can be found in the Developer Guide. Extra undefined columns can be added for convenience. 
 
