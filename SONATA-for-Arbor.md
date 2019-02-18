@@ -27,7 +27,7 @@ Supported file formats:
 2) JSON file using Allen Cell Types Data Base schema ([example](https://github.com/AllenInstitute/bmtk/blob/develop/docs/examples/biophys_components/biophysical_neuron_templates/472363762_fit.json)).
 3) HOC template ([example](https://senselab.med.yale.edu/modeldb/ShowModel.cshtml?model=139653&file=/L5bPCmodelsEH/models/L5PCbiophys2.hoc#tabs-2)).
 
-**_AFAICT, the main point of this file is to add density mechanisms and ion channels (specified in mod files) and set their parameters. I think JSON would be a good place to start.   
+**_AFAICT, the main point of this file is to set the parameters of density mechanisms and ion channels (specified in mod files). I think using JSON would be a good place to start.   
 
 ## Network
 Networks are represented as **nodes** and **edges**.  
@@ -43,8 +43,12 @@ Has to contain at least the following columns:
 
 Other columns that must either be included in the CSV file, or per node in the HDF5 file 
 * **model_type**: one of: _biophysical_, _virtual_, _single_compartment_, and _point_neuron_
-* **model_template**: AFAICT refers to the cell type (fvm_lowered_cell, spiking_cell, lif_cell, benchmark_cell in Arbor).
-* **dynamics_params**: AFAICT refers to the _Biophysical neuron channel distribution and composition_ files discussed above. 
+* **model_template**: used to reference a template or class describing the electrophysical properties and mechanisms of the node. Specified using the following synatx: _schema_ : _resource_.  
+    * schema: type of template being specified. Reserved options include: nml, nrn, nest, hoc, ctdb, pynn.  
+    * resource: reference to the template file-name or class.  
+For Arbor: we could add **arb** as a new schema for predefined arbor cells such as spiking_cell, lif_cell, and benchmark_cell.  
+To add mechanisms to a regular cell we probably have to use nml or hoc (or maybe just use a json file?)
+* **dynamics_params**: AFAICT refers to the _Biophysical neuron channel distribution and composition_ files discussed above. Sets the parameters of a cell's mechanisms.
 * **morphology**: refers to the morphology files discussed above. 
 
 Other reserved columns that don't need to be added can be found in the Developer Guide. Extra undefined columns can be added for convenience. 
