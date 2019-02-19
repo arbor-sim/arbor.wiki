@@ -28,21 +28,36 @@ The PRs that implemented the feature can be looked up here:
 
 https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
 
-| Feature                    | mc | gpu | Status | Description                                          | PR   | Date |
-|----------------------------|----|-----|--------|------------------------------------------------------|------|------|
-| 1  Abstract mech backends     |  2 |  2  |  3     | Support user mechanisms and seperate back ends                       | #484 , #487| M2   |
-| 2  Optimised SIMD             |  2 |  -  |  3     | Partition loops to optimize SIMD memory access patterns              | #494 | M3   |
-| 3  Generalised time sequences |  - |  -  |  3     | implement a single interface for time sequences to replace ad-hoc implementations | #496 | M3   |
-| 4  Benchmark cell             |  - |  -  |  3     | Proxy cell type for benchmarking simulation infrastructure           | #500 | M3   |
-| 5  C++14 support              |  - |  -  |  3     | Move from C++11 to C++14                                             | #522 | M4   |
-| 6  Task-stealing thread pools |  - |  -  |  3     | Replace different threading back ends with optimized task-stealing thread pools | #528 | M4   |
-| 7  Installable target         |  - |  -  |  3     | Large refactoring to define public API and make installable target   | #506, #508, #518, #531| M4   |
-| 8  Execution contexts         |  2 |  2  |  3     | Flexible run time selection of MPI, thread pool and GPU resources    | #537, #555, #566, #576| M5   |
-| 9  General "dry run"          |  2 |  2  |  3     | Dry run mode for benchmarking simulator scaling with reproducable results| #582 | M5   |
-| 10 Threading exceptions       |  - |  -  |  3     | Correct propogation of exceptions from thread pool to calling code   | #595 | M6   |
-| 11 OS X in CI                 |  - |  -  |  3     | Update Travis CI to test gcc+clang on OS X, add clang to Linux tests | #601 | M6   |
+### Summary of features status in each reporting period
 
-In M1-M6 there were 11 tasks.
+| period    | features added | total features |
+|-----------|----------------|----------------|
+| M1-6      | 11             |     11         |
+| M6-12     |  7             |     18         |
+
+### Detailed list of features
+
+| Feature                       | mc | gpu | Status | Description                                                          | PR   | Month|
+|-------------------------------|----|-----|--------|----------------------------------------------------------------------|------|------|
+| 1  Abstract mech backends     |  2 |  2  |    3   | Support user mechanisms and seperate back ends                       | #484 , #487| M2   |
+| 2  Optimised SIMD             |  2 |  -  |    3   | Partition loops to optimize SIMD memory access patterns              | #494 | M3   |
+| 3  Generalised time sequences |  - |  -  |    3   | implement a single interface for time sequences to replace ad-hoc implementations | #496 | M3   |
+| 4  Benchmark cell             |  - |  -  |    3   | Proxy cell type for benchmarking simulation infrastructure           | #500 | M3   |
+| 5  C++14 support              |  - |  -  |    3   | Move from C++11 to C++14                                             | #522 | M4   |
+| 6  Task-stealing thread pools |  - |  -  |    3   | Replace different threading back ends with optimized task-stealing thread pools | #528 | M4   |
+| 7  Installable target         |  - |  -  |    3   | Large refactoring to define public API and make installable target   | #506, #508, #518, #531| M4   |
+| 8  Execution contexts         |  2 |  2  |    3   | Flexible run time selection of MPI, thread pool and GPU resources    | #537, #555, #566, #576| M5   |
+| 9  General "dry run"          |  2 |  2  |    3   | Dry run mode for benchmarking simulator scaling with reproducable results| #582 | M5   |
+| 10 Threading exceptions       |  - |  -  |    3   | Correct propogation of exceptions from thread pool to calling code   | #595 | M6   |
+| 11 OS X in CI                 |  - |  -  |    3   | Update Travis CI to test gcc+clang on OS X, add clang to Linux tests | #601 | M6   |
+| 12 GPU fine-matrix solver     |  - |  2  |    3   | GPU-optimized for neuron matrices that parallelizes over cell branches | #631, #638 | M8 |
+| 13 User library               |  2 |  2  |    3   | Provide a library with useful helper functions for users (e.g. gpu detection, scope guards, MPI intialization)  | #679 | M10 |
+| 14 GPU Assignment             |  - |  2  |    3   | Detection and assign GPUs to MPI ranks on multi-gpu systems.         | #659, #654 | M9 |
+| 15 Gap Junctions              |  2 |  2  |    3   | Support for electrical gap junctions in models                       | #661, #686 | M11 |
+| 16 Benchmark & Validation suite| 2 |  2  |    3   | A framework for automated benchmarking and validation oh HBP systems | github.com/nsuite | M11 |
+| 17 busyring benchmark         | 2  |  2  |    3   | Benchmark with configurable computation and communication workloads  | github.com/nsuite | M11 |
+| 18 RC+synapse validation test | 2  |  2  |    3   | Validation test of voltage trace from single compartment RC cirtuit+expsyn model | github.com/nsuite | M11 |
+
 
 ## Features in prototype branches
 
@@ -54,7 +69,13 @@ A python wraper for the C++ public API. Uses Pybind11.
 
 https://github.com/arbor-sim/arbor/tree/python
 
-The prototype was demonstrated running in a Jupyter notebook on Piz Daint at the HBP Summit 2018
+The prototype was demonstrated running in a Jupyter notebook on Piz Daint at the HBP Summit 2018.
+
+In M12 we will merge a first PR that sets up all the "infrastructure" and documentation templates.
+Then we will be able to add features, which have already been prototyped, quickly.
+
+https://github.com/arbor-sim/arbor/pull/687
+https://github.com/arbor-sim/arbor/pull/668
 
 ### 2. External Spike API
 
@@ -66,23 +87,43 @@ Is used in a prototype coupling between Nest and Arbor
 
 https://github.com/apeyser/nest-arbor-proxy
 
-### 3. GPU matrix tree-solver
+This hasn't been merged yet, because we are considering how to make it more general, so that
+it accomodates more flexible coupling between simulators.
 
-A new solver for Hines matrices on GPUs that solves cell branches indepently when possible.
-This approach uses many more GPU threads than the version in master, which leads to 5-10x speed ups for small models.
+https://github.com/arbor-sim/arbor/issues/626
 
-https://github.com/arbor-sim/arbor/tree/experimental/tree-solve
-https://github.com/qres/arbor/tree/tree_solve_multi_block
+### 3. Synapse Coalescing
+
+Synapses that have linear dynamics can be merged if they are located on the same compartment.
+Users of NEURON often perform this process by hand, which is error prone and difficult.
+
+Updating synapse state and currents is the main computational bottlneck on many models,
+reducing their number by coalescing them where possible is a worthwhile optimization.
+
+This PR automatically performs the merging (or coalescing)
+  * detect if a synapse kind is suitable for 
+  * replace multiple synapses on the same compartment with a single coalesced synapse.
+  * ensure that the connection forwards all events to the coalesced synapse.
+
+The PR will be merged by the end of M12, but wasn't merged at the time of writing.
+
+https://github.com/noraabiakar/arbor/tree/coalescing_linear_synapses
+https://github.com/arbor-sim/arbor/pull/680
 
 ## Number of systems to which Arbor has been ported
 
-Arbor has been ported to *three* systems:
+Arbor has been ported to *four* systems:
 
 1. Piz Daint: multicore partition (Broadwell Xeon CPUs) @ CSCS
 2. Piz Daint: gpu partition (Haswell Xeon CPus and P100 GPUs) @ CSCS
-3. Tave: gpu partition (Intel KNL CPUs) @ CSCS
+3. Juwels: Xeon cluster module nodes (Skylake Xeon CPUs) @ JSC
+4. Tave: gpu partition (Intel KNL CPUs) @ CSCS
 
 We define ported as:
-* Has target-specific optimizations (AVX2 and AVX512 for Broadwell and KNL CPUs respectively, CUDA for P100 GPUs)
-* Compiles and passes all unit tests and benchmarks
+* Has target-specific optimizations
+  * AVX2 Haswell & Broadwell CPUs
+  * AVX512 for Skylake Xeon and KNL CPUs
+  * CUDA for NVIDIA GPUs.
+* Compiles and passes all unit tests
+* Can run the nsuite benchmark and validation suite.
 
