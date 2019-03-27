@@ -1,5 +1,48 @@
 # Arbor KPIs for SGA2
 
+## KPIs counting features
+
+These tables list the features that are in experimental state, merged in master and in official releases.
+
+The PRs that implemented the feature in master or a release can be looked up here.
+
+https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
+
+*Note*: A table with details about each feature is below these summaries.
+
+### KPI7.32: Number of features with demonstrator/POC in branch/fork
+
+| period    |    features    |
+|-----------|----------------|
+| M1-6      |       3        |
+| M6-12     |       3        |
+
+### KPI7.33: Number of features merged with master
+
+| period    | features added | total features |
+|-----------|----------------|----------------|
+| M1-6      |       11       |     11         |
+| M6-12     |        9       |     20         |
+
+### KPI7.34: Number of features in a public release
+
+| period    | features added | total features |
+|-----------|----------------|----------------|
+| M1-6      |        0       |      0         |
+| M6-12     |       20       |     20         |
+
+*Note*: v0.1 and v0.2 of Arbor were released in M7 and M12 respectively.
+*Note*: v1.0 of NSuite was released in M12, which contributed 3 features.
+
+### KPI7.35: Number of systems to which Arbor has been ported
+
+| period    | systems added  | total systems  |
+|-----------|----------------|----------------|
+| M1-6      |        3       |      3         |
+| M6-12     |        1       |      4         |
+
+*Note*: See the bottom of this page for a detailed list of systems.
+
 ## Feature description
 
 Each feature has a status that indicates its readiness on each target system:
@@ -21,19 +64,6 @@ We assign an overall "Status" to each feature, describing the quality of the imp
 |    2   | Functional implementation on all platforms.              |
 |    3   | Optimized (if relevant) implementation on all platforms. |
 
-## Features in master
-
-This table lists the features that have been merged into master.
-The PRs that implemented the feature can be looked up here:
-
-https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
-
-### Summary of features status in each reporting period
-
-| period    | features added | total features |
-|-----------|----------------|----------------|
-| M1-6      | 11             |     11         |
-| M6-12     |  7             |     18         |
 
 ### Detailed list of features
 
@@ -57,6 +87,8 @@ https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
 | 16 Benchmark & Validation suite| 2 |  2  |    3   | A framework for automated benchmarking and validation oh HBP systems | github.com/nsuite | M11 |
 | 17 busyring benchmark         | 2  |  2  |    3   | Benchmark with configurable computation and communication workloads  | github.com/nsuite | M11 |
 | 18 RC+synapse validation test | 2  |  2  |    3   | Validation test of voltage trace from single compartment RC cirtuit+expsyn model | github.com/nsuite | M11 |
+| 19 synapse collapsing         | 2  |  2  |    3   | Automaticly combine synapses with linear responses in the same compartment | #680 | M12 |
+| 20 ARM NEON support           | 2  |  -  |    3   | Support for generating ARM NEON instrinsics via the SIMD back end    | #698 | M12 |
 
 
 ## Features in prototype branches
