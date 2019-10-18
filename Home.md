@@ -1,4 +1,4 @@
-Welcome to the nestmc-proto wiki!
+Welcome to the Arbor wiki!
 
 ## Development notes
 * [[Notes on options for symbolic manipulation in C++|Symbolic Algebra]] for ODE system analysis.
