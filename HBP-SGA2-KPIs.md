@@ -15,23 +15,29 @@ https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
 | period    |    features    |
 |-----------|----------------|
 | M1-6      |       3        |
-| M6-12     |       3        |
+| M7-12     |       3        |
+| M13-18    |       1       |
 
 ### KPI7.33: Number of features merged with master
 
 | period    | features added | total features |
 |-----------|----------------|----------------|
 | M1-6      |       11       |     11         |
-| M6-12     |        9       |     20         |
+| M7-12     |        9       |     20         |
+| M13-18    |        5       |     25         |
 
 ### KPI7.34: Number of features in a public release
 
 | period    | features added | total features |
 |-----------|----------------|----------------|
 | M1-6      |        0       |      0         |
-| M6-12     |       20       |     20         |
+| M7-12     |       20       |     20         |
+| M13-18    |        3       |     23         |
+
+2 features in master as of M18 missed out on version 0.2.2 of Arbor.
 
 *Note*: v0.1 and v0.2 of Arbor were released in M7 and M12 respectively.
+*Note*: v0.2.1 and v0.2.2 of Arbor were released in M17
 *Note*: v1.0 of NSuite was released in M12, which contributed 3 features.
 
 ### KPI7.35: Number of systems to which Arbor has been ported
@@ -39,7 +45,8 @@ https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
 | period    | systems added  | total systems  |
 |-----------|----------------|----------------|
 | M1-6      |        3       |      3         |
-| M6-12     |        1       |      4         |
+| M7-12     |        1       |      4         |
+| M13-18    |        0       |      4         |
 
 *Note*: See the bottom of this page for a detailed list of systems.
 
@@ -89,25 +96,16 @@ We assign an overall "Status" to each feature, describing the quality of the imp
 | 18 RC+synapse validation test | 2  |  2  |    3   | Validation test of voltage trace from single compartment RC cirtuit+expsyn model | github.com/nsuite | M11 |
 | 19 synapse collapsing         | 2  |  2  |    3   | Automaticly combine synapses with linear responses in the same compartment | #680 | M12 |
 | 20 ARM NEON support           | 2  |  -  |    3   | Support for generating ARM NEON instrinsics via the SIMD back end    | #698 | M12 |
+| 21 Consistent ion species     | -  |  -  |    3   | User defined and built in ion species with consistent implementation when used by multiple mechanisms (e.g. method for calculating reversal potential) | #781, #786, #777, #823 | M16 |
+| 22 Python front end           | 2  |  2  |    3   | Python wrapper of the C++ API for user-friendly model development    | #799 | M16 |
+| 23 Per-branch/cell parameters | -  |  -  |    3   | Interface for definining mech/electrical parameters at cell and branch level | #817, #823 | M16 |
+| 24 Flat mechanism placement   | -  |  -  |    3   | Rich flat descriptions of morphology regions & locations for placement of ion channels and synapses | #834, #860, #864, #865 | M18 |
+| 25 modcc features             | 2  |  2  |    3   | NMODL features required for realistic models, incl. nonlinear kinetics, conserve & linear blocks | #879, #846, #840, #829 | M18 |
 
 
 ## Features in prototype branches
 
-We currently have three key features that are in development/prototype branches:
-
-### 1. Python interface
-
-A python wraper for the C++ public API. Uses Pybind11.
-
-https://github.com/arbor-sim/arbor/tree/python
-
-The prototype was demonstrated running in a Jupyter notebook on Piz Daint at the HBP Summit 2018.
-
-In M12 we will merge a first PR that sets up all the "infrastructure" and documentation templates.
-Then we will be able to add features, which have already been prototyped, quickly.
-
-https://github.com/arbor-sim/arbor/pull/687
-https://github.com/arbor-sim/arbor/pull/668
+We currently have one key feature that is in development/prototype branches:
 
 ### 2. External Spike API
 
@@ -123,24 +121,6 @@ This hasn't been merged yet, because we are considering how to make it more gene
 it accomodates more flexible coupling between simulators.
 
 https://github.com/arbor-sim/arbor/issues/626
-
-### 3. Synapse Coalescing
-
-Synapses that have linear dynamics can be merged if they are located on the same compartment.
-Users of NEURON often perform this process by hand, which is error prone and difficult.
-
-Updating synapse state and currents is the main computational bottlneck on many models,
-reducing their number by coalescing them where possible is a worthwhile optimization.
-
-This PR automatically performs the merging (or coalescing)
-  * detect if a synapse kind is suitable for 
-  * replace multiple synapses on the same compartment with a single coalesced synapse.
-  * ensure that the connection forwards all events to the coalesced synapse.
-
-The PR will be merged by the end of M12, but wasn't merged at the time of writing.
-
-https://github.com/noraabiakar/arbor/tree/coalescing_linear_synapses
-https://github.com/arbor-sim/arbor/pull/680
 
 ## Number of systems to which Arbor has been ported
 
