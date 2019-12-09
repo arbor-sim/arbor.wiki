@@ -1,0 +1,47 @@
+## The linear model
+First, a number of benchmark tests was dry-ran, with the following parameters:
+* name: "test"
+* num-cells-per-rank: _cpr_
+* num-ranks: _nr_
+* num-synapses: 1000
+* duration: 100
+* min-delay: 10
+* spike-frequency: 100
+* realtime-ratio: 0.1
+
+The parameters _cpr_ and _nr_ take values from the sets (1, 4, 10, 40, 100, 400, 1000, 4000, 10000) and (100, 250, 1000, 2500, 10000), respectively, which yields a total of 9*5=45 tests. The times _t_ all the programs spent in the **walkspikes** process were measured and a graph _t(nr\*cpr)_ was plotted. From this graph, the data sets corresponding to test runs with the same _cpr_ were identified and the process was repeated for those with same _nr_, with the following results:
+
+![](https://gist.githubusercontent.com/8Stefan/30d21a07bfa606f8a2d848fed90749e2/raw/46cb4e588611db2b2ecd9b61eaab34d45c73b7a9/SameNRGraph.svg)
+
+![](https://gist.githubusercontent.com/8Stefan/628f440aef6fdca2969f6258dbdbb2e6/raw/3574b73d60a184f5f1bf4266c9ffa46f0d13cb8e/SameCPRGraph.svg)
+
+The preliminary goal was to fit all those lines linearly in order to create an appropriate function which would return the expected execution time, given _cpr_ and _nr_ as a final product. After fitting the mentioned data sets and analyzing the linear functions, two things have been observed:
+* The slope of the lines has no visible correlation with _cpr_ on _nr_ (on appropriate graphs) - thus, it was concluded that the slope is constant (_c1_ for the same-_cpr_ graph and _r1_ for the same-_nr_ graph, both taken as the mean of the slopes), albeit subject to fluctuations.
+* The intersections of the functions with the Y-axis seem to be somewhat equidistant - it was assumed that they are linear with _log(cpr)_ and _log(nr)_, appropriately.
+
+In order to tackle Y-axis intersections, their coordinates were plotted against _log(nr)_ (likewise for _log(cpr)_):
+
+![](https://gist.githubusercontent.com/8Stefan/52f4a7c98ed056953e2bdfa73508a15c/raw/6b976a5dfc35449d8e44b58dd17445b9243b58c5/YRanksGraph.svg)
+
+These plots provided another two pairs of constants, describing the linear functions used on the graphs:
+* _c21_ for the new function's slope, same-_cpr_ graph
+* _c22_ for the new function's intersection with Y-axis, same-_cpr_ graph
+* _r21_ for the new function's slope, same-nr graph
+* _r22_ for the new function's intersection with Y-axis, same-_nr_ graph
+
+Now the fits on the initial two graphs are parametrized - for given _nr_, _cpr_, and _p_ corresponding to the X-axis value:
+* The lines connecting measurements with same _nr_ are fitted as: _r1/*p+r21*log(nr)+r22_
+* The lines connecting measurements with same _cpr_ are fitted as: _c1/*p+c21*log(cr)+c22_
+The intersections of these parametrized functions are illustrated in the image below:
+
+![](https://gist.githubusercontent.com/8Stefan/65dd6a4c4bb79b9628f36294dce6f84c/raw/aa658654e9c2879499da05ce0e16ed73eaa87d7b/TwoFitGraph.svg)
+
+They provide us with the values of _p_ corresponding to the given _nr_ and _cpr_, which are then plugged in either of the parametrized functions in order to get the appropriate Y-axis value. This is the logarithm of the expected execution time, and thus the final expression (in Wolfram Mathematica) is:
+
+![](https://gist.githubusercontent.com/8Stefan/368e4d4eae66b2c4d55352761b5dbce2/raw/e7adabef6fab99e49f143821dc8f7587e8069cd1/FinalExpression.svg)
+
+These results were compared to the actual ones in the following graph, where blue dots represent the actual execution times, whereas the red ones represent the estimates: ![](https://gist.githubusercontent.com/8Stefan/fc4f68310ca135644ec4cad5fcf81f7c/raw/9dbd23c68c22301d84835259b2a2a03328a7e1c9/ComparisonGraph.svg)
+
+This is neatly summarized in a table:
+
+![](https://gist.githubusercontent.com/8Stefan/37edca8a1bb54986fce664028a818718/raw/50f6b16103b0cba6c24f9744b9d96a8324bc0280/SummaryTable.svg)
