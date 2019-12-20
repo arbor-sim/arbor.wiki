@@ -9,7 +9,7 @@ First, a number of benchmark tests was dry-ran, with the following parameters:
 * spike-frequency: 100
 * realtime-ratio: 0.1
 
-The parameters _nr_ and _cpr_ take values from the sets (1, 4, 10, 40, 100, 400, 1000, 4000, 10000) and (100, 250, 1000, 2500, 10000), respectively, which yields a total of 9*5=45 tests. The times _t_ all the programs spent in the **walkspikes** process were measured and a graph _t(nr\*cpr)_ was plotted. From this graph, the data sets corresponding to test runs with the same _cpr_ were identified and the process was repeated for those with same _nr_, with the following results:
+The parameters _nr_ and _cpr_ take values from the sets (1, 4, 10, 40, 100, 400, 1000, 4000, 10000) and (100, 250, 1000, 2500, 10000), respectively, which yields a total of 9*5=45 tests. The times _t_ all the programs spent in the **walkspikes** process were measured and a graph _t(nr\*cpr)_ was plotted. For visibility and distinguishability, logarithms were taken for both the input and output data. From this graph, the data sets corresponding to test runs with the same _cpr_ were identified and the process was repeated for those with same _nr_, with the following results:
 
 ![](https://gist.githubusercontent.com/8Stefan/30d21a07bfa606f8a2d848fed90749e2/raw/ce716ad8bfcd7041641c19fefa7233df053ab157/SameNRGraph.svg)
 
@@ -40,8 +40,8 @@ They provide us with the values of _p_ corresponding to the given _nr_ and _cpr_
 
 ![](https://gist.githubusercontent.com/8Stefan/368e4d4eae66b2c4d55352761b5dbce2/raw/e7adabef6fab99e49f143821dc8f7587e8069cd1/FinalExpression.svg)
 
-These results were compared to the actual ones in the following graph, where blue dots represent the actual execution times, whereas the red ones represent the estimates: ![](https://gist.githubusercontent.com/8Stefan/fc4f68310ca135644ec4cad5fcf81f7c/raw/9dbd23c68c22301d84835259b2a2a03328a7e1c9/ComparisonGraph.svg)
+These results were compared to the measured ones in the following graph, where blue dots represent the measured execution times, whereas the red ones represent the estimates: ![](https://gist.githubusercontent.com/8Stefan/fc4f68310ca135644ec4cad5fcf81f7c/raw/9dbd23c68c22301d84835259b2a2a03328a7e1c9/ComparisonGraph.svg)
 
-This is neatly summarized in a table:
+Despite the two sets of points being clearly correlated, the error of the model increases when we go back to the original data values, instead of the logarithms. This is neatly summarized in a table:
 
 ![](https://gist.githubusercontent.com/8Stefan/37edca8a1bb54986fce664028a818718/raw/50f6b16103b0cba6c24f9744b9d96a8324bc0280/SummaryTable.svg)
