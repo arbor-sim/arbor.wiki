@@ -1,4 +1,4 @@
-## The linear model
+## The linear model - varying _nr_ and _cpr_
 First, a number of benchmark tests was dry-ran, with the following parameters:
 * name: "test"
 * num-cells-per-rank: _cpr_
