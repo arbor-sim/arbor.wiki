@@ -64,3 +64,7 @@ For the first plot (points grouped by same _ns_), a linear fit seems to be adequ
 ![](https://gist.githubusercontent.com/8Stefan/ef6b02da5a5b1723f8e5330236da71df/raw/d85fba1433b785bbcede4b626c9cbbf02adf8396/SynapsesK_CPR.svg)
 
 ![](https://gist.githubusercontent.com/8Stefan/563452ee9df99554f35bb5defa6922e8/raw/ae277b5306dae83e424e685315aec89ede9be896/SynapsesL_CPR.svg)
+
+All three parameters exhibit a change of behaviour at _log CPR ≈ 3.1_. This is attributed the lowest cache memory being filled up.
+
+Next, a new set of data was obtained by running the benchmark on Piz Daint. It was directly fitted using the NonLinearModelFit function in Wolfram Mathematica. The aforementioned change in behaviour is handled using a step function, with the location of the step also being a parameter Mathematica is looking for, with the condition that the fit function is continuous. It has been calculated that it cannot be expected for the derivative of the function to be continuous as well, since it will, due to the nature of the model, produce two identical functions on both sides of the step function, that is, no change in behaviour at all. The fit, while being quite close to the original data, doesn't yield expected results as to the kink, as the program predicts that it lies at _CPR ≈ 5000_ and forcibly limiting it inside the interval of _[1000, 2000]_ produces much worse results.
