@@ -45,3 +45,10 @@ These results were compared to the measured ones in the following graph, where b
 Despite the two sets of points being clearly correlated, the error of the model increases when we go back to the original data values, instead of the logarithms. This is neatly summarized in a table:
 
 ![](https://gist.githubusercontent.com/8Stefan/37edca8a1bb54986fce664028a818718/raw/50f6b16103b0cba6c24f9744b9d96a8324bc0280/SummaryTable.svg)
+
+## The nonlinear model
+In this model, our simulation is considered to be ran on only one rank (_nr = 1_) and time is modelled as a function of _ns_ and _cpr_. At first, an approach similar to the previous model was followed, where data points were grouped by one of their arguments (slicing). Afterwards, a two-variable fit was computed based on the expected behaviour of the program, as well as conclusions from slicing.
+
+[insert theoretical expectations]
+
+The slicing plots are shown in the images below, taking only a fraction of all the data points for distinguishability.
