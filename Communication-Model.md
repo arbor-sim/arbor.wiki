@@ -52,3 +52,7 @@ In this model, our simulation is considered to be ran on only one rank (_nr = 1_
 [insert theoretical expectations]
 
 The slicing plots are shown in the images below, taking only a fraction of all the data points for distinguishability.
+
+![](https://gist.githubusercontent.com/8Stefan/620a0318c713769f3b20fc4ea6ca7471/raw/f47646d57f036c92109153b40921d972aeb2c25a/SameCPRGraph2.svg)
+
+![](https://gist.githubusercontent.com/8Stefan/0bf3bb47d2e7672face5fdb18b4ee675/raw/a65e9387a073f74204d6e96b316840bd9dd398a5/SameNSGraph2.svg)
