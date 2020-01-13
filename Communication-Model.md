@@ -57,5 +57,10 @@ The slicing plots are shown in the images below, taking only a fraction of all t
 
 ![](https://gist.githubusercontent.com/8Stefan/0bf3bb47d2e7672face5fdb18b4ee675/raw/a65e9387a073f74204d6e96b316840bd9dd398a5/SameNSGraph2.svg)
 
-For the first plot (points grouped by same _ns_), a linear fit seems to be adequate, with very nice and predictable behaviour of its coefficients (not presented for conciseness). The second plot is fitted as a sum of a linear and a logarithmic term. This assumption is according to the expectations, since before taking the logarithm of the data set, an _n*log(n)_ dependence was expected. This produced three new plots, describing the behaviour of the terms' coefficients for different _cpr_.
+For the first plot (points grouped by same _ns_), a linear fit seems to be adequate, with very nice and predictable behaviour of its coefficients (not presented for conciseness). The second plot is fitted as a sum of a linear and a logarithmic term. This assumption is according to the expectations, since before taking the logarithm of the data set, an _n*log(n)_ dependence was expected. This produced three new plots, describing the behaviour of the terms' coefficients for different _cpr_:
 
+![](https://gist.githubusercontent.com/8Stefan/b75d6401876b974de86c00291d9b811e/raw/d17827020c70caccca8f8949fff9b0b295980529/SynapsesN_CPR.svg)
+
+![](https://gist.githubusercontent.com/8Stefan/ef6b02da5a5b1723f8e5330236da71df/raw/d85fba1433b785bbcede4b626c9cbbf02adf8396/SynapsesK_CPR.svg)
+
+![](https://gist.githubusercontent.com/8Stefan/563452ee9df99554f35bb5defa6922e8/raw/ae277b5306dae83e424e685315aec89ede9be896/SynapsesL_CPR.svg)
