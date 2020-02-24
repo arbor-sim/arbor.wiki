@@ -49,7 +49,10 @@ Despite the two sets of points being clearly correlated, the error of the model 
 ## The nonlinear model
 In this model, our simulation is considered to be ran on only one rank (_nr = 1_) and time is modelled as a function of _ns_ and _cpr_. At first, an approach similar to the previous model was followed, where data points were grouped by one of their arguments (slicing). Afterwards, a two-variable fit was computed based on the expected behaviour of the program, as well as conclusions from slicing.
 
-[insert theoretical expectations]
+Three steps of spike exchange should be considered in order to calculate the complexity expectation:
+1. Sorting the spikes from the previous epoch - _O(sp*log(sp)) = O(cpr*nr*log(cpr*nr))_
+2. Looking for events caused by the spikes in local connection tables - _O(sp*log(cpr*ns))_ (note: here, instead of _ns_, the number of connections per cell should be used, albeit in this model the two are equivalent)
+3. Merge event cues with pending events for each cell - _O(sp)_, roughly
 
 The slicing plots are shown in the images below, taking only a fraction of all the data points for distinguishability.
 
