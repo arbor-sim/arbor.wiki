@@ -1,5 +1,13 @@
 # Arbor KPIs for SGA2
 
+Note that we contributed to over-achieving relative to the KPI aims for the number of
+features merged+released+prototyped in SGA2.
+This could be for a few reasons:
+
+  * development teams were particularly efficient (e.g., the Arbor devs have been very focussed)
+  * multiple software products contributed, who might have different definitions of "feature".
+  * it was the first time we had used this metric, and we didn't have a good baseline to compare to.
+
 ## KPIs counting features
 
 These tables list the features that are in experimental state, merged in master and in official releases.
@@ -16,7 +24,8 @@ https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
 |-----------|----------------|
 | M1-6      |       3        |
 | M7-12     |       3        |
-| M13-18    |       1       |
+| M13-18    |       1        |
+| M19-24    |       2        |
 
 ### KPI7.33: Number of features merged with master
 
@@ -25,6 +34,9 @@ https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
 | M1-6      |       11       |     11         |
 | M7-12     |        9       |     20         |
 | M13-18    |        5       |     25         |
+| M19-24    |        4       |     29         |
+
+In the last 6 months a lot of work was invested in porting user models, ease of use and documentation, which are not really features.
 
 ### KPI7.34: Number of features in a public release
 
@@ -33,12 +45,12 @@ https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
 | M1-6      |        0       |      0         |
 | M7-12     |       20       |     20         |
 | M13-18    |        3       |     23         |
+| M19-24    |        6       |     29         |
 
-2 features in master as of M18 missed out on version 0.2.2 of Arbor.
-
-*Note*: v0.1 and v0.2 of Arbor were released in M7 and M12 respectively.
+*Note*: v0.3 of Arbor was released in M24.
 *Note*: v0.2.1 and v0.2.2 of Arbor were released in M17
 *Note*: v1.0 of NSuite was released in M12, which contributed 3 features.
+*Note*: v0.1 and v0.2 of Arbor were released in M7 and M12 respectively.
 
 ### KPI7.35: Number of systems to which Arbor has been ported
 
@@ -47,8 +59,10 @@ https://github.com/arbor-sim/arbor/pulls?q=is%3Aclosed
 | M1-6      |        3       |      3         |
 | M7-12     |        1       |      4         |
 | M13-18    |        0       |      4         |
+| M19-24    |        0       |      4         |
 
 *Note*: See the bottom of this page for a detailed list of systems.
+*Note*: Support for all features on all 4 systems was added in M12. In M12-M24 the focus
 
 ## Feature description
 
@@ -101,15 +115,21 @@ We assign an overall "Status" to each feature, describing the quality of the imp
 | 23 Per-branch/cell parameters | -  |  -  |    3   | Interface for definining mech/electrical parameters at cell and branch level | #817, #823 | M16 |
 | 24 Flat mechanism placement   | -  |  -  |    3   | Rich flat descriptions of morphology regions & locations for placement of ion channels and synapses | #834, #860, #864, #865 | M18 |
 | 25 modcc features             | 2  |  2  |    3   | NMODL features required for realistic models, incl. nonlinear kinetics, conserve & linear blocks | #879, #846, #840, #829 | M18 |
+| 26 Flat morphology  back end  | -  |  -  |    3   | Full back end support for building models from flat descriptions     | #941      | M22 |
+| 28 Python single cell workflow| -  |  -  |    3   | Optimized workflow for building cell models using Python             | #948      | M23 |
+| 27 Python installation        | -  |  -  |    3   | Support for easy Pythonic installation using pip and setuptools      | #977 #971 | M23 |
+| 29 Rich sampling              | 2  |  2  |    3   | Sampling if mechanism variables, who cell samples, voltage interpolation | #TBD  | M24 |
+
 
 
 ## Features in prototype branches
 
-We currently have one key feature that is in development/prototype branches:
+At the end of SGA2 there are 2 large features in development/prototype branches:
 
-### 2. External Spike API
+### 1. External Spike API
 
 An extension to the simulator API for feeding spikes from another simulator into Arbor.
+**This feature will be continued in SGA3, as part of multi-scale simulator interaction in WP 5.**
 
 https://github.com/arbor-sim/arbor/tree/spike-external
 
@@ -121,6 +141,18 @@ This hasn't been merged yet, because we are considering how to make it more gene
 it accomodates more flexible coupling between simulators.
 
 https://github.com/arbor-sim/arbor/issues/626
+
+### 2. SONATA support
+
+SONATA is an open exchange format for network models of neurons:
+
+https://github.com/AllenInstitute/sonata/blob/master/docs/SONATA_DEVELOPER_GUIDE.md
+
+In SGA2 we developed a stand-alone adaptor that loads SONATA models and presents them to Arbor as recipes:
+
+https://github.com/arbor-sim/arbor-sonata
+
+**This work will continue in SGA3, where SONATA will be a key format for input of models into workflows in SGA3 T5.2**.
 
 ## Number of systems to which Arbor has been ported
 
