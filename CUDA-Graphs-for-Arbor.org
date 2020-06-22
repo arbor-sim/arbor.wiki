@@ -14,7 +14,6 @@
 
         // Mark events for each mechanism
         state_->mark_events_until_after(); // KERNEL
-
         // Compute new currents
         state_->update_currents(mechanisms_); // multiple KERNEL
 
@@ -57,4 +56,20 @@
   ---+- rev_pot_0 -+---+- zero_Ca -+---+- mark_events_0 --- deliver_events_0 --- current_0 -+---
      +- rev_pot_1 -+   +- zero_Na -+   +- mark_events_1 --- deliver_events_1 --- current_1 -+
      +- ...       -+   +- ...     -+   +- ...
+  #+end_example
+- ~nrn_current~
+  #+begin_example cpp
+  __global__ void nrn_current(mechanism_gpu_hh_pp_ params_) {
+        // ...
+        // Write to global currents, needs to be atomic adds, if parallel
+        ik = gk*(v-ek);
+        il = params_.gl[tid_]*(v-params_.el[tid_]);
+        // ...
+  }
+  #+end_example
+- ~nrn_state~
+  #+begin_example cpp
+  __global__ void nrn_state(mechanism_gpu_hh_pp_ params_) {
+      // Update params_
+  }
   #+end_example
