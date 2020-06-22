@@ -1,0 +1,48 @@
+* Problem Statement
+- Arbor has a lot of small CUDA kernels
+- Most individual kernels do not fill the GPU
+- Also, there is a lot of potential parallelism in these kernels
+
+* First Target: ~fvm_lowered_cell_impl::integrate~
+- We have the following structure
+  #+begin_example cpp
+  while !done {
+        // Compute reversal potentials
+        for m in revpot_mechanisms_ {
+            m->nrn_current();                    // One kernel per reversal potential mechanism
+        }
+
+        // Mark events for each mechanism
+        state_->mark_events_until_after();
+        // Compute new currents
+        state_->update_currents(mechanisms_);
+        // Add current contribution from gap_junctions
+        state_->add_gj_current();
+        // Get rid of processed elements
+        state_->drop_consumed_events();
+        // Update integration step times.
+        state_->update_dt(dt_max, tfinal);
+
+        // Take samples at cell time if sample time in this step interval.
+        state_->advance_samples(sample_time_, sample_value_);
+
+        // Integrate voltage by matrix solve.
+        state.integrate()
+
+        // Integrate mechanism state.
+        for (auto& m: mechanisms_) {
+            m->nrn_state();
+        }
+
+        // Update ion concentrations.
+        PE(advance_integrate_ionupdate);
+        state_->ions_init_concentration(); // Inlined this for clarity
+        for (auto& m: mechanisms_) {
+            m->write_ions();
+        }
+
+        // Update time and test for spike threshold crossings.
+        threshold_watcher_.test();
+        state_->swap_times();
+    }
+    #+end_example
