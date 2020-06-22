@@ -1,5 +1,5 @@
 #+TITLE: Arblang
-#+OPTIONS: tex:t
+#+OPTIONS: tex:verbatim
 * High-level goals
 - Declarative/functional semantics
   - No side-effects in updates.
