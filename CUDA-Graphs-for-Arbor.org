@@ -9,39 +9,52 @@
   while !done {
         // Compute reversal potentials
         for m in revpot_mechanisms_ {
-            m->nrn_current();
+            m->nrn_current(); // KERNEL
         }
 
         // Mark events for each mechanism
-        state_->mark_events_until_after();
+        state_->mark_events_until_after(); // KERNEL
+
         // Compute new currents
-        state_->update_currents(mechanisms_);
+        state_->update_currents(mechanisms_); // multiple KERNEL
+
         // Add current contribution from gap_junctions
-        state_->add_gj_current();
+        state_->add_gj_current(); // KERNEL
+
         // Get rid of processed elements
-        state_->drop_consumed_events();
+        state_->drop_consumed_events(); // KERNEL
+
         // Update integration step times.
-        state_->update_dt(dt_max, tfinal);
+        state_->update_dt(dt_max, tfinal); // KERNEL
 
         // Take samples at cell time if sample time in this step interval.
-        state_->advance_samples(sample_time_, sample_value_);
+        state_->advance_samples(sample_time_, sample_value_); // KERNEL
 
         // Integrate voltage by matrix solve.
-        state.integrate()
+        state.integrate(); // KERNEL
 
         // Integrate mechanism state.
         for (auto& m: mechanisms_) {
-            m->nrn_state();
+            m->nrn_state(); // KERNEL
         }
 
         // Update ion concentrations.
-        state_->ions_init_concentration(); // Inlined this for clarity
+        state_->ions_init_concentration(); // KERNEL
         for (auto& m: mechanisms_) {
-            m->write_ions();
+            m->write_ions(); // KERNEL
         }
 
         // Update time and test for spike threshold crossings.
-        threshold_watcher_.test();
-        state_->swap_times();
+        threshold_watcher_.test(); // KERNEL
+        state_->swap_times(); // Pointer swap
     }
     #+end_example
+- All updates to mechanism state and current are independent
+  - But assembling ion concentration and currents needs to be atomic/synchronised (addition)
+  - These are dependent on zeroing the relevant states
+- Structure of update currents
+  #+begin_example
+  ---+- rev_pot_0 -+---+- zero_Ca -+---+- mark_events_0 --- deliver_events_0 --- current_0 -+---
+     +- rev_pot_1 -+   +- zero_Na -+   +- mark_events_1 --- deliver_events_1 --- current_1 -+
+     +- ...       -+   +- ...     -+   +- ...
+  #+end_example
