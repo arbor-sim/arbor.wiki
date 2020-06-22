@@ -1,4 +1,9 @@
 * Mechanisms
+
+The morphology is divided into 4 non overlapping regions that are derived from the swc structure identifier field.
+Not all mechanisms are available on every region.
+The distribution of mechanisms over the regions in the table below is implicitly derived from the `(region,mechanism,parameter)` tuples specified in the JSON fit inputs.
+
 |--------------+--------+-------+-------+-------+
 |              | soma   | axon  | apic  | dend  |
 |--------------+--------+-------+-------+-------+
