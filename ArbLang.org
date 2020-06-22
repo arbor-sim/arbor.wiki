@@ -57,15 +57,19 @@ state      = (...)
 Also, we note that it is better to return a /rate of change/ instead of a new
 value and leave integrating that into the new state to the engine. In the
 voltage update, we’re integrating schematically
+
 \begin{equation}
 \frac{d}{dt}v = - \mathcal{L}[v] + \sum_{mech} I_{mech}
 \end{equation}
+
 Here, currents can have a voltage dependency, so it can be linearized as
+
 \begin{eqnarray}
 \frac{d}{dt}v &=& - \mathcal{L}[v] + \sum_{mech} (g_{mech}(v) v + c_{mech}) + \mathcal{O}(v^2)\\
 c_{mech} &=& const\\
 g_{mech} &=& \frac{dI_{mech}}{dU}
 \end{eqnarray}
+
 For stability, we solve this via implicit Euler, so we need to use $v(t + \Delta
 t)$ in the rhs. Ignoring the effect of higher order terms (rightly or wrongly)
 we need to know the values $g_{mech}(v)$ rather than just $I_{mech}(v)$. Thus,
