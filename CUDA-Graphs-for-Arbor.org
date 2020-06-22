@@ -64,6 +64,7 @@
      +- rev_pot_1 -+   +- zero_Na -+   +- mark_events_1 --- deliver_events_1 --- current_1 -+
      +- ...       -+   +- ...     -+   +- ...
   #+end_example
+  - This seems to be the most attractive target
 - We have to adjust three kernels
   - ~nrn_current~
   #+begin_example cpp
