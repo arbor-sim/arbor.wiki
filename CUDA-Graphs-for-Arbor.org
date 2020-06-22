@@ -9,7 +9,7 @@
   while !done {
         // Compute reversal potentials
         for m in revpot_mechanisms_ {
-            m->nrn_current();                    // One kernel per reversal potential mechanism
+            m->nrn_current();
         }
 
         // Mark events for each mechanism
@@ -35,7 +35,6 @@
         }
 
         // Update ion concentrations.
-        PE(advance_integrate_ionupdate);
         state_->ions_init_concentration(); // Inlined this for clarity
         for (auto& m: mechanisms_) {
             m->write_ions();
