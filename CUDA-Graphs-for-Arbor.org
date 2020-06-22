@@ -3,6 +3,13 @@
 - Most individual kernels do not fill the GPU
 - Also, there is a lot of potential parallelism in these kernels
 
+* Mechanisms
+- Mechanisms are compiled from NMODL files provided by the user
+  - this happens AOT
+- These are added to regions at initialisation time
+  - this means that there are multiple sets per simulation
+  - these remain static across the run
+
 * First Target: ~fvm_lowered_cell_impl::integrate~
 - We have the following structure
   #+begin_example cpp
@@ -80,3 +87,4 @@
      // Consume events
   }
   #+end_example
+  - arguments will change between calls
