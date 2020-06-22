@@ -1,0 +1,106 @@
+* Mechanisms
+  |------+-----+------------+--------+--------+----+-------+-----+----+---------+-------+-----+----|
+  |      | pas | CaDynamics | Ca_HVA | Ca_LVA | Ih | Im_v2 | K_T | Kd | Kv2like | Kv3_1 | NaV | SK |
+  |------+-----+------------+--------+--------+----+-------+-----+----+---------+-------+-----+----|
+  | soma | X   | X          | X      | X      | X  |       |     |    |         | X     | X   | X  |
+  | axon | X   | X          | X      | X      |    |       | X   | X  | X       | X     | X   | X  |
+  | apic | X   |            |        |        | X  | X     |     |    |         | X     | X   |    |
+  | dend | X   |            |        |        | X  | X     |     |    |         | X     | X   |    |
+  |------+-----+------------+--------+--------+----+-------+-----+----+---------+-------+-----+----|
+
+** Porting the inputs
+*** Patching ~modcc~
+- added support for ~FROM ... TO ...~
+- added support for units in argument lists
+- allow 'magic' variables, eg ~v~ to be accessed in ~LINEAR~
+*** Clean-up
+- remove errors, ie writing to ~v~, ~ica~, etc
+- remove mistaken declarations, eg ~RANGE v~
+- adjust to ~modcc~
+  - pass ~v~, ~celsius~, ... to ~PROCEDURES~
+
+* Optimisation on Mechanisms
+- replace ~vtrap~ with ~exprelr~
+- inline ~PROCEDURES~ and convert variables to ~LOCAL~
+  - saves signigicant amounts of memory traffic
+  - exposes more optimisation opportunities to the backend (C++) compiler
+- extract common sub-expressions and invariants
+
+* Benchmarks
+** Laptop
+- best of three wallclock time
+- MacBook pro 13" 2018 i5
+- Neuron: 117-128s
+
+|------------+-----------|
+| Version    | Runtime/s |
+|------------+-----------|
+| Baseline   |        70 |
+| Vectorised |        21 |
+| Ca_LVA     |        21 |
+| Ca_HVA     |        20 |
+| Ih         |        19 |
+| NaV        |        15 |
+| SK         |        15 |
+| CaDynamics |        14 |
+| Kv3_1      |        14 |
+| Im_v2      |        14 |
+| Kd         |        14 |
+| K_T        |        14 |
+| Kv2like    |        13 |
+|------------+-----------|
+
+** Ault
+
+* Installation
+** Setting up ~arbor~
+#+begin_example bash
+git clone https://github.com/thorstenhater/arbor.git --branch nmodl/allen
+cd arbor
+mkdir build
+cd build
+ccmake ..
+# select
+#  arch=native
+#  vectorize=ON
+#  python=ON
+# Hit c, c, g
+make install
+#+end_example
+
+** Setting up ~neuron~
+#+begin_example bash
+pip install neuron
+#+end_example
+
+** Setting up ~allensdk~
+#+begin_example bash
+pip install allensdk
+#+end_example
+
+*** Patching
+- Remove axon manipulation
+  - seems wrong / different from the docs/comments
+  - extremely hard to get consistent w/ arbor
+  - Edit ~allensdk/model/biophysical/utils.py~
+    - Comment out ll. 363--383
+
+* Running the Models
+#+begin_example bash
+git clone https://github.com/thorstenhater/allen-models.git
+cd allen-models
+cd model-491766131
+nrnivmodl modfiles
+python model-nrn.py manifest.json
+#+end_example
+
+- dynamics and geometry can be swapped via symbolic links
+  - dynamics :: ~491766131_fit.json~
+    - all mechanisms :: ~full-dyn.json~
+    - only passive :: ~pas-only.json~
+  - geometry :: ~Rbp4-Cre_KL100_Ai14-203503.04.01.01_527109145_m.swc~
+    - original w/ stub axon :: ~full.swc~
+    - original w/o axon :: ~full-no-axon.swc~
+    - spherical soma :: ~single-cv.swc~
+    - cylindrical soma :: ~single-section.swc~
+    - test geometry :: ~simple.swc~
