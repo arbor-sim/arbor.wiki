@@ -1,4 +1,5 @@
 #+TITLE: Arblang
+#+OPTIONS: tex:t
 * High-level goals
 - Declarative/functional semantics
   - No side-effects in updates.
