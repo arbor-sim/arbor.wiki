@@ -1,17 +1,51 @@
-#+TITLE: Arblang
-#+OPTIONS: tex:verbatim
-* High-level goals
-- Declarative/functional semantics
-  - No side-effects in updates.
-  - No direct modification of state variables and global states.
-- Separation of concerns
-  - separation of mechanism state update and external interaction
-  - compositional mechanisms
-  - separation of state update into multiple, clearly defined blocks
--
+*  Motivation
+** Why a new DSL?
+- The currently used DSL, NMODL, doesn't have a very well defined syntax or semantics. It makes it difficult for users to write models and developers to interpret them.
+- It is too general. It provides too many tools and features that don't quite fit the needs of the users, which end up being misused.
+- We need a well-defined, well-documented language that can model most mechanisms elegantly.
+- We need a representation of mechanisms that is amenable to analysis and composition. (Preferably at runtime using an abstract enough level of the IR).  
 
-* Designing Top-Down
-We have seen Im, HH, and some more. Consider ~Im~, it is essentially a function
+**  Arblang: 
+- Arblang is a proposed DSL that aims to address the short-fallings of NMODL. 
+- It is a special-purpose language, with a declarative style.  
+- It should be restricted, structured and simple enough that it can be easily written and understood by the users and the compiler.
+- It has well-defined features and is capable of being extended to support new features (that make sense in the field of mechanism descriptions).
+- Arblang's compiler should be simple, extendable and maintainable. It should be capable of performing powerful optimizations on the source code. This can be achieved by using good design principles, having a powerful IR and having a clear separation of concerns.
+- Arblang’s compiler pipeline should allow for runtime manipulation of mechanisms, possibly by interfacing with LLVM (this is a longer term goal).
+- Arblang should be flexible enough to be supported by other simulators, and it should be possible to translate Arblang to/from similar DSLs (eg: LEMS, NMODL, SBML) 
+
+* Key design concerns:
+1. Top Level:
+    - How to represent ODEs, kinetic schemes, linear systems, synapses.
+    - How to define the mechanism state.
+    - How to expose the cell state.
+    - How to capture state and current updates.
+    - How to represent units.
+    - How much programming flexibility is exposed to the user.
+    - At what level of the representation lowering do we expose the ability to compose with other mechanisms.
+    - At what level do we translate the kinetic schemes/ODEs/linear systems etc to their analytical solution. Do we use inlined solutions or refer to external solver routines.
+
+2. Middle Level:
+    - For now a black box that performs optimizations on a well-defined IR.
+
+3. Bottom Level:
+    - How to interface the generated C++ code with Arbor and other simulators?
+    - How to represent the output of the mechanism updates. (Row-polymorphism? Tuples?)
+    - Where to perform reductions. Doing it in the simulator provides better separation of concerns, is easier (for the compiler), and can address some numerical concerns related to result repeatability, but it will have a memory overhead. 
+    - How to perform back-end specific optimizations.
+
+* The Language:
+- Has Declarative/functional semantics
+  - No recursion.
+  - Simple, restricted branching capabilities with no side-effects.
+  - No side-effects in helper function.
+  - No direct implicit access to mechanism and cell states.
+- Separation of concerns
+  - Separation of mechanism state update and current update. 
+  - Separation of state update into multiple, clearly defined blocks
+
+** Designing Top-Down
+Consider the [[https://github.com/arbor-sim/arbor/blob/master/mechanisms/allen/Im.mod][Im]] mechanism, it is essentially a function
 of this type
 #+begin_example
 Im: (temperature T, voltage U, parameter gbar, ion K+, state Im) -> (ion K+, state Im)
@@ -35,7 +69,7 @@ M: parameters -> ((globals, species, state) -> state,
 
 We define the following building blocks
 #+begin_example
-specie    = ion
+species   = ion
           | neutral
           | leak    -- or non_specific
 
@@ -57,6 +91,9 @@ state      = (...)
 Also, we note that it is better to return a /rate of change/ instead of a new
 value and leave integrating that into the new state to the engine. In the
 voltage update, we’re integrating schematically
+
+![test image](https://drive.google.com/file/d/1oDSZlD4_almwNWmceiypSga2MzYWUi7K/view?usp=sharing)
+
 
 \begin{equation}
 \frac{d}{dt}v = - \mathcal{L}[v] + \sum_{mech} I_{mech}
