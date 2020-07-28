@@ -92,30 +92,24 @@ Also, we note that it is better to return a /rate of change/ instead of a new
 value and leave integrating that into the new state to the engine. In the
 voltage update, we’re integrating schematically
 
-![test image](https://drive.google.com/file/d/1oDSZlD4_almwNWmceiypSga2MzYWUi7K/view?usp=sharing)
-
-
-\begin{equation}
-\frac{d}{dt}v = - \mathcal{L}[v] + \sum_{mech} I_{mech}
-\end{equation}
+#+BEGIN_QUOTE
+ dv/dt = -L[v] + sum (I_mech)
+#+END_QUOTE
 
 Here, currents can have a voltage dependency, so it can be linearized as
+#+BEGIN_QUOTE
+ dv/dt = -L[v] + sum (v*g_mech(v) + c_mech) + O(v^2)
+#+END_QUOTE
 
-\begin{eqnarray}
-\frac{d}{dt}v &=& - \mathcal{L}[v] + \sum_{mech} (g_{mech}(v) v + c_{mech}) + \mathcal{O}(v^2)\\
-c_{mech} &=& const\\
-g_{mech} &=& \frac{dI_{mech}}{dU}
-\end{eqnarray}
+For stability, we solve this via implicit Euler, so we need to use ~v(t + dt)~
+in the rhs. Ignoring the effect of higher order terms (rightly or wrongly)
+we need to know the values ~g_mech(v)~ rather than just ~I_mech(v)~. Thus,
+the /rate of change/ is given by the pair ~(I_mech, g_mech)~.
 
-For stability, we solve this via implicit Euler, so we need to use $v(t + \Delta
-t)$ in the rhs. Ignoring the effect of higher order terms (rightly or wrongly)
-we need to know the values $g_{mech}(v)$ rather than just $I_{mech}(v)$. Thus,
-the /rate of change/ is given by the pair $(I, g)_{mech}$.
-
-Similar, to modify concentrations $C$, collect $d C/dt|_{mech}$ terms from
+Similar, to modify concentrations ~C~, collect ~dC_mech/dt~ terms from
 mechanisms, sum them up, and apply backwards Euler. We would also need to get
-the partial derivative of these terms with respect to $C$ for stability. Thus,
-we write ~state'~ and ~species'~ symbolically for these rates.
+the partial derivative of these terms with respect to ~C~ for stability. Thus,
+we write ~state`~ and ~species`~ symbolically for these rates.
 #+begin_example
 M: parameters -> ((globals, species, state) -> state',
                   (globals, species, state) -> species')
@@ -143,43 +137,41 @@ state_update = ode_system
 state_update = state_machine
 #+end_example
 
-* Composition
+** Composition
 We define composition rules for mechanisms as follows
-1. state
-   1. disjoint mechanisms are updated in arbitrary order
-   2. multiple updates to the same state variable are combined by addition of
-      the resulting rates ~state'~
-2. species
-   1. all rates are computed in arbitrary order
-   2. the resulting list is reduced into a single rate per state variable, again
+1. State
+   - Disjoint mechanisms are updated in arbitrary order
+   - Multiple updates to the same state variable are combined by addition of
+      the resulting rates ~state`~
+2. Species
+   - All rates are computed in arbitrary order
+   - The resulting list is reduced into a single rate per state variable, again
       without a known order
-   3. the result is applied to the current state
+   - The result is applied to the current state
 
-* Reaction Systems
-** Syntax
-- reactions are usually written as
-  \begin{align}
-  c_A A + \dots \rightarrow c_X X + \dots
-  \end{align}
-  in chemistry
-- or equivalently
-  \begin{align}
-  0 = c_X X + \dots - c_A A - \dots
-  \end{align}
-- the reactants $A$ are considered mass fractions
-  - implicitly $A + \dots + X + \dots = 1$ due to conservation of mass
-  - Do we need something else?
-- We approximate this by ASCII notation
-   #+begin_example
-   cA*A + ... -> cX*X + ...
-   #+end_example
-  - the symbols ~->~, ~<-~, and ~<>~ are allowed, where the latter implies a
-    bi-directional reaction
-    #+begin_example
-    cA*A + ... <> cX*X + ...
-    #+end_example
-    is the same as
-    #+begin_example
-    cA*A + ... -> cX*X + ...
-    cX*X + ... -> cA*A + ...
-    #+end_example
+** Reaction Systems
+*** Syntax
+    - Reactions are usually written as
+     #+BEGIN_EXAMPLE
+     c_A A + ... <-> c_X X + ...
+     #+END_EXAMPLE
+    - or equivalently
+     #+BEGIN_EXAMPLE
+     0 = c_X X + ... - c_A A - ...
+     #+END_EXAMPLE
+    - the reactants ~A~ are considered mass fractions
+    - implicitly ~A + ... + X + ... = 1~ due to conservation of mass
+    - Do we need something else?
+    - We approximate this by ASCII notation
+     #+begin_example
+     cA*A + ... -> cX*X + ...
+     #+end_example
+    - the symbols ~->~, ~<-~, and ~<->~ are allowed, where the latter implies a bi-directional reaction
+     #+begin_example
+     cA*A + ... <-> cX*X + ...
+     #+end_example
+     is the same as
+     #+begin_example
+     cA*A + ... -> cX*X + ...
+     cX*X + ... -> cA*A + ...
+     #+end_example 
