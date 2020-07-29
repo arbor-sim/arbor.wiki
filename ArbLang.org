@@ -27,18 +27,27 @@
 
 2. Middle Level:
     - For now a black box that performs optimizations on a well-defined IR.
+    - A potential 'runtime system' and 'standard libraries'
+        - Solver routines would live here
 
 3. Bottom Level:
-    - How to interface the generated C++ code with Arbor and other simulators?
+    - How to interface the generated C++ code with Arbor and other simulators? (Mechanism ABI)
     - How to represent the output of the mechanism updates. (Row-polymorphism? Tuples?)
-    - Where to perform reductions. Doing it in the simulator provides better separation of concerns, is easier (for the compiler), and can address some numerical concerns related to result repeatability, but it will have a memory overhead. 
+    - Where to perform reductions. 
+        - Currently, modcc generates code in the mechanism based on general concerns that writes results directly into memory.
+          Consequently, atomics have to used in certain places.
+        - Alternatively, mechanisms could provide pure updates which are combined in the library.
+        - Then, the method could be chosen at runtime, aware of synchronisation needs.
+        - It would also go a long way towards reproducability (reduction order)
+        - Performance might improve (can use optimised libs, esp CUDA), at the cost of memory.
+        - Compiler and generated code become simpler
     - How to perform back-end specific optimizations.
 
 * The Language:
 - Has Declarative/functional semantics
-  - No recursion.
-  - Simple, restricted branching capabilities with no side-effects.
-  - No side-effects in helper function.
+  - No (general?) recursion.
+  - No side effects, all functions are pure.
+  - Simple, restricted branching capabilities
   - No direct implicit access to mechanism and cell states.
 - Separation of concerns
   - Separation of mechanism state update and current update. 
