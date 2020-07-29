@@ -43,6 +43,29 @@
         - Compiler and generated code become simpler
     - How to perform back-end specific optimizations.
 
+* The Compiler Pipeline
+1. Parsing and Lexing
+   - Text to AST
+   - Syntax is checked here
+2. De-Sugaring
+   - Remove high-level features
+   - Turn Reaction Systems into ODEs
+   *Mechanism composition*
+3. AST transformations
+   - Type checking
+   - Solve ODE systems
+      - Find initial states based on steady-state where needed
+      - Classify ODEs (linear/non-linear/coupled/independent/transcendental)
+      - Specialise representations and generate solutions. Note that this would mean arithmetic simplification happens here, also. Is this good?
+   - Introduce reductions if they need to be incorporated into mechanism updates
+4. AST -> IR
+
+    *LLVM integration*
+
+5. IR optimisations
+6. Backend selection and specific optimisation
+7. Code Generation
+
 * The Language:
 - Has Declarative/functional semantics
   - No (general?) recursion.
@@ -52,6 +75,15 @@
 - Separation of concerns
   - Separation of mechanism state update and current update. 
   - Separation of state update into multiple, clearly defined blocks
+
+** The DSL Interface
+- A mechanism has
+  - a set of parameters
+  - a state vector
+  - initialisation of state
+  - an update mechanism for state
+  - a current contribution (i, g)
+  - a concentration flux contribution (\phi, …)
 
 ** Designing Top-Down
 Consider the [[https://github.com/arbor-sim/arbor/blob/master/mechanisms/allen/Im.mod][Im]] mechanism, it is essentially a function
@@ -157,6 +189,42 @@ We define composition rules for mechanisms as follows
    - The resulting list is reduced into a single rate per state variable, again
       without a known order
    - The result is applied to the current state
+
+** ODE Systems
+*** AST
+
+A single raw AST-level ODE is an expression of 
+#+begin_example
+ODE = (f,            -- Symbol for the function 
+       f_0,          -- Initial value
+       RHS[f, t])    -- Functional of f and t, arbitrary expression
+#+end_example
+
+which should be understood as the equivalent of ~f'(t) = RHS[f, t]~ and ~f(t=0) = f_0~. A system of potentially coupled ODEs is represented as a mutually recursive set of ODE objects
+
+#+begin_example
+ODE-System: (ODE, ...)
+#+end_example
+
+
+Remarks
+- We assume ~f~ to be a function of time ~t~ only.
+- The initial value ~f_0~ is given directly as a value or indirectly by a keyword requesting a steady state solution. The latter is needed for kinetic schemes.
+- Non-linear and transcendental expression in RHS are fine.
+- We do not ask the user say /how/ the solution to a system is to be found. Instead we perform best-effort analysis and solution. Obviously, the user is to be informed about our choice.
+
+Future extensions 
+- n'th order ODEs which would have a initial representation similar to 
+#+begin_example
+  ODE-n = (f^(n), 
+           (f^(n)_0, 
+            f^(n-1), 
+            ...), 
+           RHS[f, t])
+#+end_example
+  and would de-sugar further to a coupled system of 1st order ODEs.
+- Radial diffusion problems might warrant allowing ~f(t, r)~. However, radial diffusion is likely to be excluded from Arblang and delegated to the simulator. 
+- /Linear/ systems can be more efficiently written as matrix x vector
 
 ** Reaction Systems
 *** Syntax
