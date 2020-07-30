@@ -53,18 +53,21 @@
    *Mechanism composition*
 3. AST transformations
    - Type checking
-   - Solve ODE systems
-      - Find initial states based on steady-state where needed
+   - Unit checking
+4. AST -> IR 
+5. IR transformations
+   - Perform necessary optimisations to be able to do symbolic differentiation
+   - Analyse ODE systems
       - Classify ODEs (linear/non-linear/coupled/independent/transcendental)
-      - Specialise representations and generate solutions. Note that this would mean arithmetic simplification happens here, also. Is this good?
+      - Generate solutions. 
+      - Find initial states based on steady-state where needed
    - Introduce reductions if they need to be incorporated into mechanism updates
-4. AST -> IR
 
     *LLVM integration*
 
-5. IR optimisations
-6. Backend selection and specific optimisation
-7. Code Generation
+6. IR optimisations
+7. Backend selection and specific optimisation
+8. Code Generation
 
 * The Language:
 - Has Declarative/functional semantics
@@ -76,6 +79,143 @@
   - Separation of mechanism state update and current update. 
   - Separation of state update into multiple, clearly defined blocks
 
+** Questions
+
+- Reversal potential
+  - How to model this?
+
+- Is Reduction on the Arbor side feasible?
+  - Per Ion, we have 
+    - current `iX`
+    - internal concentration `Xi`
+    - external concentration `Xo`
+    - (potentially, replace concentrations with a flux and its derivative (this is something Sam talked about))
+  - Per CV we have the *total* concentration `g` and current density `I`
+  - How many ions?
+    - Ca, Na, K, H, NO (Purkinje) + leak
+    - Might have more, so let's say 10
+  - If we have two mechanisms updating the same ion, we need to have a separate copies, if not we *can* get away without (if we have proof).
+
+- Do we want units
+  - if we do it, we must be very strict about it.  
+
+** Syntax
+
+- imperative looking language, lest we scare away users
+- every user variable has a unit
+    - *JUST* SI, no more Pound per Square Yard
+    - means we just do Order of Magnitude?
+    - no user defined units, they will mess up.
+    - Q: does this mean we forbid unitless things? No, we cannot.
+    - If we do it, Unit errors must be type errors.
+
+*** A proposal
+
+
+**** Basics
+- types start with capital letters
+- functions
+  #+begin_example
+  fn foo (x: type, y: type) -> type {
+      z
+  }
+  #+end_example
+  - type annotation are mandatory at arguments and results
+  - return is implicitly the last expression
+- conditionals
+  #+begin_example
+  if p {
+    a
+  } else {
+    b
+  }
+  #+end_example
+  - else is mandatory
+  - this is an expression that returns a result, such it must be used ie bound
+- variable bindings
+  #+begin_example
+  let x = y
+  # scope of x
+  #+end_example
+- comments `#` for single line, no multi line offered (for now)
+- type definitions
+  #+begin_example
+  struct Point {
+     x: real,
+     y: real,
+     z: real,
+  }
+  #+end_example
+  - we only allow simple types here, that reals, bools, tuples, structs?
+- tuples
+  #+begin_example
+  (type, type, ...)
+  #+end_example
+- Nonono
+  #+begin_example
+  let f = fn () -> real {}
+  let t = struct {}
+  #+end_example
+- things we do not have to think about:
+  - whether we are pass-by-value or pass-by-ref; we are read-only
+- things we *do* need to think about
+  - do we allow users to return tuples and/or structs? Is there a reason not to?
+  - are we exposing too much in the current/update functions
+  - range vs unique and constant vs varying variables
+    - we do not think we need them in ArbLang
+
+**** Mechanisms
+
+- The "StdLib" is going to provide a type
+  #+begin_example
+  struct Current {s: Ion, i: real, }
+  #+end_example
+  - What is `Ion`? It could be a symbol or a type
+- Then
+  #+begin_example
+  # this is not a data type, this is an interface
+  mechanism Ih {
+    state: IhState
+    param: IhParam
+    current: current_ih
+  }
+
+  # here is the implementation
+  struct IhState { ... }
+  struct IhParam { ... }
+
+  fn current_ih (state: IhState, param: IhParam, cell: Cell) -> (Current, Current, Current) {
+     ...
+    ((Ca, i_ca),
+     (K, i_k),
+     (Leak, i_l))
+  }
+  #+end_example
+- Once more with state
+  #+begin_example
+  # this is not a data type, this is an interface
+  mechanism HH {
+    state: HHState,
+    param: HHParam,
+    current: current_hh,
+    update: update_hh,
+  }
+
+  # here is the implementation
+  struct HHState { n: real, m: real, h: real }
+  struct HHParam { ... }
+
+  fn current_hh (state: HHState, param: HHParam, cell: Cell) -> (Current, Current, Current) {...}
+
+  fn update_hh (state: HHState, param: HHParam, cell: Cell) -> HHState {
+      solve_ode((state.m, rhs_m, init_m),
+                (state.h, rhs_h, init_h),
+                (state.n, rhs_n, init_n))
+
+  }
+  #+end_example
+
+
 ** The DSL Interface
 - A mechanism has
   - a set of parameters
@@ -84,6 +224,8 @@
   - an update mechanism for state
   - a current contribution (i, g)
   - a concentration flux contribution (\phi, …)
+
+
 
 ** Designing Top-Down
 Consider the [[https://github.com/arbor-sim/arbor/blob/master/mechanisms/allen/Im.mod][Im]] mechanism, it is essentially a function
