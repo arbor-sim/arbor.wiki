@@ -51,7 +51,6 @@
 2. De-Sugaring
    - Remove high-level features
    - Turn Reaction Systems into ODEs
-   *Mechanism composition*
 3. AST transformations
    - Type checking
    - Unit checking
@@ -64,7 +63,7 @@
       - Find initial states based on steady-state where needed
    - Introduce reductions if they need to be incorporated into mechanism updates
 
-    *LLVM integration*
+    *Mechanism composition and LLVM integration*
 
 6. IR optimisations
 7. Backend selection and specific optimisation
