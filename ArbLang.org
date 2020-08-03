@@ -22,6 +22,7 @@
     - How to capture state and current updates.
     - How to represent units.
     - How much programming flexibility is exposed to the user.
+    - How do we select the correct solutions to the ODEs? How much optimizations needs to be done before-hand?
     - At what level of the representation lowering do we expose the ability to compose with other mechanisms.
     - At what level do we translate the kinetic schemes/ODEs/linear systems etc to their analytical solution. Do we use inlined solutions or refer to external solver routines.
 
@@ -134,8 +135,9 @@
   - this is an expression that returns a result, such it must be used ie bound
 - variable bindings
   #+begin_example
-  let x = y
-  # scope of x
+  let x = y [in] # scope of x
+  # in is optional 
+  # bindings and scopes can be surrounded by {}
   #+end_example
 - comments `#` for single line, no multi line offered (for now)
 - type definitions
