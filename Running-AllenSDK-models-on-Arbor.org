@@ -171,7 +171,7 @@ These comparisons are meant to corroborate the AllenSDK axon modifications.
 
 *** Arbor vs. NRN, without any modification
 [[allensdk_comparison/plot_full-no-axon-0.25um.png]]
-Agrees nearly, AllenSDK truncated to 60um but that should not matter because the axon is already 60um long.
+Agrees nearly, AllenSDK truncated to 60um but that should not matter because the axon is already 60um long. Contrary to what the comments in the AllenSDK code claim, it seems in trunctation mode it actually replaces the axon as well, and replaces it with a cone with diameters equal to the first and last diameter encountered in the original axon.
 *** Arbor vs. NRN, comment out l363-383
 [[allensdk_comparison/plot_full-no-axon-0.25um_comment.png]]
 Agreement due to AllenSDK not truncating.
