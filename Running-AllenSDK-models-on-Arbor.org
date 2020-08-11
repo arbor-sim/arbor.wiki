@@ -93,6 +93,7 @@ from the ~(region,mechanism,parameter)~ tuples specified in the JSON fit inputs.
 
 * Installation
 ** Setting up ~arbor~
+This is obsolete abd the naster branch can be used.
 #+begin_example bash
 git clone https://github.com/thorstenhater/arbor.git --branch nmodl/allen
 cd arbor
