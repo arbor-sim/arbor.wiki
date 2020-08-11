@@ -1,3 +1,5 @@
+#+STARTUP: inlineimages
+
 * Process
 This is a very quick summary of the steps taken which can be skipped for the
 technical details below.
