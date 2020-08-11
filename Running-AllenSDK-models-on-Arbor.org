@@ -17,6 +17,10 @@ as we understand it --- into the morphology (see below under allensdk/patching).
 Finally, identical outputs were obtained, although they differ from the allen DB 
 references. The geometry of the axon has significant impact on the observed dynamics.
 
+Concurrently with this effort spherical somata were removed from arbor and replaced by
+cylindrical segments with the same surface area (actually tubes, caps do not contribute
+to area here) which is close to neuron's behaviour.
+
 * Mechanisms
 
 The morphology is divided into 4 non-overlapping regions that are derived from the swc 
