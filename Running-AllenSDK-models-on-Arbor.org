@@ -65,6 +65,8 @@ from the ~(region,mechanism,parameter)~ tuples specified in the JSON fit inputs.
 - MacBook pro 13" 2018 i5
 - Neuron: 117-128s
 
+** Effect of Mechanism Optimisation
+
 |------------+-----------|
 | Version    | Runtime/s |
 |------------+-----------|
