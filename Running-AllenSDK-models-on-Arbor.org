@@ -152,14 +152,14 @@ python model-nrn.py manifest.json
     - cylindrical soma :: ~single-section.swc~
     - test geometry :: ~simple.swc~
 
-*** Results
+* Results
 
 ** ~full.swc~ (unmodified from AllenSDK)
 
-* Arbor vs. NRN, without any modification (~full.swc~)
+*** Arbor vs. NRN, without any modification (~full.swc~)
 Does not correspond (4 spikes vs. 5), due to modified axon in NRN but not Arbor.
 [[allensdk_comparison/plot_full.png]]
-* Arbor vs. NRN, comment out l363-383 (~full.swc~)
+*** Arbor vs. NRN, comment out l363-383 (~full.swc~)
 Corresponds (nearly), due to unmodified axon in both NRN and Arbor.
 [[allensdk_comparison/plot_full_comment.png]]
 
@@ -169,24 +169,24 @@ These comparisons are meant to corroborate the AllenSDK axon modifications.
 
 ** Axon of 0.25um radius in ~full-no-axon.swc~
 
-* Arbor vs. NRN, without any modification
+*** Arbor vs. NRN, without any modification
 [[allensdk_comparison/plot_full-no-axon-0.25um.png]]
 Agrees nearly, AllenSDK truncated to 60um but that should not matter because the axon is already 60um long.
-* Arbor vs. NRN, comment out l363-383
+*** Arbor vs. NRN, comment out l363-383
 [[allensdk_comparison/plot_full-no-axon-0.25um_comment.png]]
 Agreement due to AllenSDK not truncating.
-* Arbor vs. NRN, l122 set to stub
+*** Arbor vs. NRN, l122 set to stub
 [[allensdk_comparison/plot_full-no-axon-0.25um_stub.png]]
 Disagreement due to AllenSDK replacing with a 1um radius axon. The radius seems to have a great effect.
 
 ** Axon of 1um radius in ~full-no-axon.swc~
 
-* Arbor vs. NRN, without any modification
+*** Arbor vs. NRN, without any modification
 [[allensdk_comparison/plot_full-no-axon-1um.png]]
 Agreement.
-* Arbor vs. NRN, comment out l363-383
+*** Arbor vs. NRN, comment out l363-383
 [[allensdk_comparison/plot_full-no-axon-1um_comment.png]]
 Agreement.
-* Arbor vs. NRN, l122 set to stub
+*** Arbor vs. NRN, l122 set to stub
 [[allensdk_comparison/plot_full-no-axon-1um_stub.png]]
 Near agreement.
