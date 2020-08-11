@@ -14,7 +14,8 @@ At this stage different outputs were observed still. After reviewing the allensd
 source, we decided to remove its handling of the axon and hard code its effect --- 
 as we understand it --- into the morphology (see below under allensdk/patching).
 
-Finally, identical outputs were obtained.
+Finally, identical outputs were obtained, although they differ from the allen DB 
+references. The geometry of the axon has significant impact on the observed dynamics.
 
 * Mechanisms
 
