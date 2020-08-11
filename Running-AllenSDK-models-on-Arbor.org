@@ -1,6 +1,24 @@
+* Process
+This is a very quick summary of the steps taken which can be skipped for the
+technical details below.
+
+In the beginning, all .mod files were cleaned and ported to arbor, for details
+see below. In the running setup, arbor and allesdk produced completely different
+results. We then stripped the model down to a single CV soma and tested all mechanisms
+individually and in combination. After some trivial fixes it became apparent that
+the ~nernst~ mechanism for concentration equilibria was needed. Neuron automatically
+enables it following some opaque logic.
+
+From there, the morphology was extended until it achieved the original complexity.
+At this stage different outputs were observed still. After reviewing the allensdk
+source, we decided to remove its handling of the axon and hard code its effect --- 
+as we understand it --- into the morphology (see below under allensdk/patching).
+
+Finally, identical outputs were obtained.
+
 * Mechanisms
 
-The morphology is divided into 4 non overlapping regions that are derived from the swc structure identifier field.
+The morphology is divided into 4 non-overlapping regions that are derived from the swc structure identifier field.
 Not all mechanisms are available on every region.
 The distribution of mechanisms over the regions in the table below is implicitly derived from the `(region,mechanism,parameter)` tuples specified in the JSON fit inputs.
 
