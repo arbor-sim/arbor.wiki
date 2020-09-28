@@ -22,7 +22,8 @@ These notes enumerate the steps required every time we release a new version of 
 7. Add release for citation on Zenodo
 8. Add tagged version of docs on ReadTheDocs
 9. HBP internal admin
-  - Plus
-  - TC Wiki
+  - [Plus](https://plus.humanbrainproject.eu/components/2691/)
+  - [TC Wiki](https://wiki.ebrains.eu/bin/view/Collabs/technical-coordination/EBRAINS%20components/Arbor/)
+  - [KG](https://kg.ebrains.eu/search/instances/Software/80d205a9-ffb9-4afe-90b8-2f12819950ec) - (reportedly unimportant, listed for completeness sake)
   - Send an update to the folk in charge of HBP Twitter if we want to shout about it
 
