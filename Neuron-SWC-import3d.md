@@ -243,7 +243,7 @@ Generates an axon with length=10  and diam=2 and an axon with length=2  and diam
 3  2 0 0 21 10  2  # axon
 4  2 0 0 30 10  3  # axon
 ```
-Generates a dendrite with length =  10.0 and diam =  20.0; and an axon with length =  9.0 diam =  20.0
+Generates a dendrite with length =  10 and diam =  20; and an axon with length =  9 diam =  20
 
 This suggests that the axon and dendrite **are not** connected at point (0,0,20)
 
