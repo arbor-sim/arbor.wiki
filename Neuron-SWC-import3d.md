@@ -263,10 +263,11 @@ This suggests that the axon and dendrite **are** connected at point (0,0,20)
 ## Arbor's rules for implementing a NEURON-compliant SWC parser:
 * A soma does not need to be defined.
 * If the soma is defined, then it need not be at the root.
-    * unless it is a single sample soma, in which case it must be at the root.
+    * Unless it is a single sample soma, in which case it must be at the root.
 * The soma is represented by an unbranched series of n≥1 contiguously numbered samples.
 * NEURON constructs a single section with diameter equal to the piecewise average diameter.
 * A single sample at the root with tag 1 will produce a cylinder with length=diameter.
 * If a sample has a different swc identifier (tag) to its parent, then do not create a segment between the two, and start a new segment.
-* all branches must be defined by at least two samples (to define at least one segmemt)
+* All branches must be defined by at least two samples (to define at least one segmemt)
     * except for the special case of a single point soma.
+* Everything that attaches anywhere on the first segment, attaches to the middle of that segment
