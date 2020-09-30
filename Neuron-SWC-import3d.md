@@ -31,7 +31,7 @@ One point section Import3d_Section[1] ending at line 2 has been removed
 
 ```
 1 1 0   0 0 10  -1  
-2 3 0   0 0 5    1   
+2 3 0   0 0  5   1   
 3 3 0 200 0 10   2   
 ```
 
@@ -41,7 +41,7 @@ Generates a soma with length=20 and diam=20 ; and a dendrite with length=200  an
 
 ```
 1 1 0 0 -10 10  -1  
-2 1 0 0 0   10   1   
+2 1 0 0   0 10   1   
 3 3 0 200 0 10   2   
 ```
 
@@ -54,8 +54,8 @@ One point section Import3d_Section[1] ending at line 3 has been removed
 
 ```
 1 1 0 0 -20 10  -1  
-2 1 0 0 0   10   1   
-3 3 0 0 0   10   2   
+2 1 0 0   0 10   1   
+3 3 0 0   0 10   2   
 4 3 0 200 0 10   3   
 ```
 
