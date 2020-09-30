@@ -1,4 +1,6 @@
-## Neuron behavior with SWC                                                                                                                                                                                                                                                                
+# Neuron behavior with SWC                                                                                                                                                                                                                                                                
+
+## The soma
 
 ### 1-point soma:
 ```
@@ -14,6 +16,8 @@ Generates a soma with length=20  and diam=20
 ```
 
 Generates a soma with length=10 and diam=20
+
+## Attaching single dendrites to the soma
 
 ### 1-point soma and 1-point dendrite: *(FAILS)*
 
