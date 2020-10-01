@@ -289,6 +289,6 @@ This suggests that the axon and dendrite **are** connected at point (0,0,20)
 * A soma is represented by an unbranched series of n≥1 contiguously numbered samples.
 * A soma is a single cylinder with diameter equal to the piecewise average diameter.
 * A single-sample soma (tag 1) at the root will produce a cylinder with length=diameter.
-* Every non-soma sample (tag > 1) that has a soma sample as its parent, attaches to the created soma cylinder at its midpoint.
+* Every non-soma sample (tag > 1) that has a soma sample as its parent, attaches to the created soma cylinder at its midpoint (via a zero-resistance wire).
 * To create a segment with a certain tag, we need at least 2 samples with that tag. The only exception to this is single-sample somas.
-* If a sample has a different tag than its parent, no segment is created between the sample and its parents, instead that sample is the proximal point of a new segment. 
+* If a sample with (tag > 1) has parent with (tag 1), no segment is created between the sample and its parent, instead that sample is the proximal point of a new segment. 
