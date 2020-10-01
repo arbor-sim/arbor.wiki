@@ -198,6 +198,30 @@ One point section Import3d_Section[1] ending at line 3 has been removed
 ```
 Generates a soma with length=2  and diam=15  and a dendrite with length=10  and diam=2
 
+### 3-point soma in the middle of two 2-point dendrites:
+```
+1  3 0 1 2  1 -1
+2  3 0 9 2  1  1
+3  1 0 0 0 10  2
+4  1 0 0 2 10  3
+5  1 0 0 4 10  4
+6  3 0 1 2  1  5
+7  3 0 8 2  1  6
+```
+Generates the following, unexpected behavior: 
+```
+Cell.soma[0]
+length =  4.0
+diam =  20.0
+
+Cell.dend[0]
+length =  8.0
+diam =  2.0
+
+Cell.dend[1]
+length =  9.23606797749979
+diam =  2.0
+```
 ## No soma:
 
 ### 1-point dend, no soma:
