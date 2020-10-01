@@ -258,7 +258,7 @@ One point section Import3d_Section[1] ending at line 3 has been removed
 Generates an axon with length=10  and diam=2 and an axon with length=2  and diam=15 
 
 ## Inconsistent Behavior:
-([Issue](https://github.com/neuronsimulator/nrn/issues/748) submitted to NEURON)
+(Issues submitted to NEURON [here](https://github.com/neuronsimulator/nrn/issues/748) and [here](https://github.com/neuronsimulator/nrn/issues/750))
 
 ### 2-point dendrite, 2-point axon, no soma:
 ```
