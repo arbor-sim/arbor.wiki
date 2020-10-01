@@ -210,17 +210,17 @@ Generates a soma with length=2  and diam=15  and a dendrite with length=10  and 
 ```
 Generates the following, unexpected behavior: 
 ```
-Cell.soma[0]
-length =  4.0
-diam =  20.0
+sec   :  Cell.soma[0]
+length:  4.0
+parent:  Cell.dend[0](0.5)
 
-Cell.dend[0]
-length =  8.0
-diam =  2.0
+sec   :  Cell.dend[0]
+length:  8.0
+parent:  None
 
-Cell.dend[1]
-length =  9.23606797749979
-diam =  2.0
+sec   :  Cell.dend[1]
+length:  9.23606797749979
+parent:  Cell.soma[0](1)
 ```
 ## No soma:
 
@@ -285,13 +285,10 @@ Generates a soma with length = 9 and diam = 2; a dendrite with length = 10 and d
 This suggests that the axon and dendrite **are** connected at point (0,0,20)
 
 ## Arbor's rules for implementing a NEURON-compliant SWC parser:
-* A soma does not need to be defined.
-* If the soma is defined, then it need not be at the root.
-    * Unless it is a single sample soma, in which case it must be at the root.
-* The soma is represented by an unbranched series of n≥1 contiguously numbered samples.
-* NEURON constructs a single section with diameter equal to the piecewise average diameter.
-* A single sample at the root with tag 1 will produce a cylinder with length=diameter.
-* If a sample has a different swc identifier (tag) to its parent, then do not create a segment between the two, and start a new segment.
-* All branches must be defined by at least two samples (to define at least one segmemt)
-    * except for the special case of a single point soma.
-* Everything that attaches anywhere on the first segment, attaches to the middle of that segment
+* A soma need not be defined, but if it is, it needs to be at the root.
+* A soma is represented by an unbranched series of n≥1 contiguously numbered samples.
+* A soma is a single cylinder with diameter equal to the piecewise average diameter.
+* A single-sample soma (tag 1) at the root will produce a cylinder with length=diameter.
+* Every non-soma sample (tag > 1) that has a soma sample as its parent, attaches to the created soma cylinder at its midpoint.
+* To create a segment with a certain tag, we need at least 2 samples with that tag. The only exception to this is single-sample somas.
+* If a sample has a different tag than its parent, no segment is created between the sample and its parents, instead that sample is the proximal point of a new segment. 
