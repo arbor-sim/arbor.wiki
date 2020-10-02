@@ -286,9 +286,10 @@ This suggests that the axon and dendrite **are** connected at point (0,0,20)
 
 ## Arbor's rules for implementing a NEURON-compliant SWC parser:
 * A soma needs to be defined and it needs to be at the root.
-* A soma is represented by an unbranched series of n≥1 samples.
+* A soma is represented by a series of n≥1 unbranched, serially listed samples.
 * A soma is a single cylinder with diameter equal to the piecewise average diameter.
 * A single-sample soma (tag 1) at the root will produce a cylinder with length=diameter.
-* Every non-soma sample (tag > 1) that has a soma sample as its parent, attaches to the created soma cylinder at its midpoint (via a zero-resistance wire).
-* To create a segment with a certain tag, we need at least 2 samples with that tag. The only exception to this is single-sample somas.
-* If a sample with (tag > 1) has parent with (tag 1), no segment is created between the sample and its parent, instead that sample is the proximal point of a new segment. 
+* If a non-soma sample (tag > 1) is to have a soma sample (tag 1) as its parent, it must have the most distal sample of the soma segment as the parent. (This is subject to change depending on the outcome of the NEURON issues.)
+* Every non-soma sample (tag > 1) that has a soma sample (tag 1) as its parent, attaches to the created soma cylinder at its midpoint (via a zero-resistance wire).
+* If a non-soma sample (tag > 1) has a soma sample (tag 1) as its parent, no segment is created between the sample and its parent, instead that sample is the proximal point of a new segment. 
+* To create a segment with a certain tag, that is to be attached to the soma, we need at least 2 samples with that tag.
