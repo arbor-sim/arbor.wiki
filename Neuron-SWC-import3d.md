@@ -271,7 +271,7 @@ Generates a dendrite with length =  10 and diam =  20; and an axon with length =
 
 This suggests that the axon and dendrite **are not** connected at point (0,0,20)
 
-### 2-point soma, 2-point dendrite, 2-point axon"
+### 2-point soma, 2-point dendrite, 2-point axon:
 ```
 1  1 0 0  0 1  -1  # soma
 2  1 0 0  9 1   1  # soma
@@ -286,7 +286,7 @@ This suggests that the axon and dendrite **are** connected at point (0,0,20)
 
 ## Arbor's rules for implementing a NEURON-compliant SWC parser:
 * A soma needs to be defined and it needs to be at the root.
-* A soma is represented by an unbranched series of n≥1 contiguously numbered samples.
+* A soma is represented by an unbranched series of n≥1 samples.
 * A soma is a single cylinder with diameter equal to the piecewise average diameter.
 * A single-sample soma (tag 1) at the root will produce a cylinder with length=diameter.
 * Every non-soma sample (tag > 1) that has a soma sample as its parent, attaches to the created soma cylinder at its midpoint (via a zero-resistance wire).
