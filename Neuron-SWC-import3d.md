@@ -178,7 +178,7 @@ One point section Import3d_Section[1] ending at line 3 has been removed
                               
 ## Soma in the middle:
 
-### 2-point dendrite and 1-point soma at the end:
+### 2-point dendrite and 1-point soma at the end: (Bad)
 ```
 1  3 0 0  0 1  -1
 2  3 0 0 10 1   1
@@ -189,7 +189,7 @@ Generates a dendrite with length=10  and diam=2  and no soma - the following war
 One point section Import3d_Section[1] ending at line 3 has been removed
 ```
 
-### 2-point dendrite and 2-point soma at the end
+### 2-point dendrite and 2-point soma at the end: (Bad)
 ```
 1  3 0 0  0 1  -1
 2  3 0 0 10 1   1
@@ -198,7 +198,7 @@ One point section Import3d_Section[1] ending at line 3 has been removed
 ```
 Generates a soma with length=2  and diam=15  and a dendrite with length=10  and diam=2
 
-### 3-point soma in the middle of two 2-point dendrites:
+### 3-point soma in the middle of two 2-point dendrites: (Bad)
 ```
 1  3 0 1 2  1 -1
 2  3 0 9 2  1  1
@@ -224,20 +224,20 @@ parent:  Cell.soma[0](1)
 ```
 ## No soma:
 
-### 1-point dend, no soma:
+### 1-point dend, no soma: (Bad)
 ```
 1 3 0 0  -5 2 -1
 ```
 Generates nothing
 
-### 2-point dend, no soma:
+### 2-point dend, no soma: (Bad)
 ```
 1 3 0 0  -5 2 -1
 2 3 0 0   0 2  1
 ```
 Generates a dendrite with length=5  and diam=4 
 
-### 2-point dend and 1-point axon, no soma: 
+### 2-point dend and 1-point axon, no soma: (Bad)
 ```
 1  3 0 0  0 1  -1
 2  3 0 0 10 1   1
@@ -248,7 +248,7 @@ Generates an axon with length=10  and diam=2  - BUT the following warning is pro
 One point section Import3d_Section[1] ending at line 3 has been removed
 ```
 
-### 2-point dend and 2-point axon, no soma:
+### 2-point dend and 2-point axon, no soma: (Bad)
 ```
 1  3 0 0  0 1  -1
 2  3 0 0 10 1   1
@@ -260,7 +260,7 @@ Generates an axon with length=10  and diam=2 and an axon with length=2  and diam
 ## Inconsistent Behavior:
 (Issues submitted to NEURON [here](https://github.com/neuronsimulator/nrn/issues/748) and [here](https://github.com/neuronsimulator/nrn/issues/750))
 
-### 2-point dendrite, 2-point axon, no soma:
+### 2-point dendrite, 2-point axon, no soma: (Bad)
 ```
 1  3 0 0 10 10 -1  # dend
 2  3 0 0 20 10  1  # dend
@@ -271,7 +271,7 @@ Generates a dendrite with length =  10 and diam =  20; and an axon with length =
 
 This suggests that the axon and dendrite **are not** connected at point (0,0,20)
 
-### 2-point soma, 2-point dendrite, 2-point axon:
+### 2-point soma, 2-point dendrite, 2-point axon: (Good)
 ```
 1  1 0 0  0 1  -1  # soma
 2  1 0 0  9 1   1  # soma
