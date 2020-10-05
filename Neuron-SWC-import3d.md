@@ -2,13 +2,13 @@
 
 ## The soma
 
-### 1-point soma:
+### 1-point soma: (Good)
 ```
 1 1 0 0 0 10  -1  
 ```
 Generates a soma with length=20  and diam=20
 
-### 2-point soma:
+### 2-point soma: (Good)
 
 ```
 1 1 0 0 -10 10 -1
@@ -16,14 +16,14 @@ Generates a soma with length=20  and diam=20
 ```
 Generates a soma with length=10 and diam=20
 
-### 2-point soma with non-constant radius:
+### 2-point soma with non-constant radius: (Good)
 ```
 1 1 0 0 -20  5 -1
 2 1 0 0   0  8  1
 ```
 Generates a soma with length=20 and diam=13
 
-### 3-point soma joined serially (0-1-2):
+### 3-point soma joined serially (0-1-2): (Good)
 ```
 1 1 0 0 -10 10 -1
 2 1 0 0   0 10  1
@@ -31,7 +31,7 @@ Generates a soma with length=20 and diam=13
 ```
 Generates a soma with length=20 and diam=20
 
-### 3-point soma joined serially (0-1-2) with non-constant radius:
+### 3-point soma joined serially (0-1-2) with non-constant radius: (Good)
 ```
 1 1 0 0  -5 2 -1
 2 1 0 0   0 5  1
@@ -39,7 +39,7 @@ Generates a soma with length=20 and diam=20
 ```
 Generates a soma with length=15 and diam=8.3333
 
-### 3-point soma joined in the middle (1-0-2): 
+### 3-point soma joined in the middle (1-0-2): (Bad)
 ```
 1 1 0 0   0 10 -1
 2 1 0 0 -10 10  1
@@ -51,7 +51,7 @@ One point section Import3d_Section[2] ending at line 3 has been removed
 One point section Import3d_Section[1] ending at line 2 has been removed
 ```
 
-### 3-point soma joined in the middle (1-0-2) - another example:
+### 3-point soma joined in the middle (1-0-2) - another example: (Bad)
 ```
 1 1 0 0   0  10 -1
 2 1 0 0  -4   6  1
@@ -63,7 +63,7 @@ One point section Import3d_Section[2] ending at line 3 has been removed
 One point section Import3d_Section[1] ending at line 2 has been removed
 ```
 
-### 4-point branching soma:
+### 4-point branching soma: (Bad)
 ```
 #       2
 #      /
@@ -81,7 +81,7 @@ One point section Import3d_Section[2] ending at line 4 has been removed
 One point section Import3d_Section[1] ending at line 3 has been removed
 ```
 
-### 6-point soma in a line:
+### 6-point soma in a line: (Good)
 ```
 1 1 0 0  -5 2 -1
 2 1 0 0   0 5  1
@@ -94,7 +94,7 @@ Generates a soma with length=20 and diam=8.1  (((2+5)*5 + (5+6)*2 + (6+1)*4 + (1
 
 ## Attaching single dendrites to the soma
 
-### 1-point soma and 1-point dendrite:
+### 1-point soma and 1-point dendrite: (Bad)
 
 ```
 1 1 0   0 0 10  -1  
@@ -106,7 +106,7 @@ Generates a soma with length=20  and diam=20  BUT no dendrite - the following wa
 One point section Import3d_Section[1] ending at line 2 has been removed
 ```
 
-### 1-point soma and 2-point dendrite:
+### 1-point soma and 2-point dendrite: (Good)
 
 ```
 1 1 0   0 0 10  -1  
@@ -116,7 +116,7 @@ One point section Import3d_Section[1] ending at line 2 has been removed
 
 Generates a soma with length=20 and diam=20 ; and a dendrite with length=200  and diam=15
 
-### 2-point soma and 1-point dendrite:
+### 2-point soma and 1-point dendrite: (Bad)
 
 ```
 1 1 0 0 -10 10  -1  
@@ -129,7 +129,7 @@ Generates a soma with length=10  and diam=20  BUT no dendrite - the following wa
 One point section Import3d_Section[1] ending at line 3 has been removed
 ```
 
-### 2-point soma and 2-point dendrite:
+### 2-point soma and 2-point dendrite: (Good)
 
 ```
 1 1 0 0 -20 10  -1  
@@ -142,7 +142,7 @@ Generates a soma with length=20 and diam=20 ; and a dendrite with length=200  an
 
 This seems to indicate that the dendrite cannot get its proximal point from the soma.
 
-### 2-point soma and two 1-point dendrites:
+### 2-point soma and two 1-point dendrites: (Bad)
 
 ```
 1 1 0 0 -20 10  -1  
@@ -158,7 +158,7 @@ One point section Import3d_Section[2] ending at line 4 has been removed
 One point section Import3d_Section[1] ending at line 3 has been removed
 ```
 
-### 2-point soma; 2-point dendrite; 1 point axon connected to the proximal end of the dendrite:
+### 2-point soma; 2-point dendrite; 1 point axon connected to the proximal end of the dendrite: (Good)
 
 ```
 1 1 0 0 -20 10  -1  
