@@ -113,5 +113,11 @@ cd arbor-0.4
 python setup.py install
 ```
 
+# upload it to testpypi
 
+```
+python3 -m twine upload --repository testpypi dist/*
+```
+
+**note** give the package a different name in the `config.py` if you have to upload multiple times.
 
