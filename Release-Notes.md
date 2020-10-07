@@ -47,7 +47,7 @@ pip install git+https://github.com/arbor-sim/arbor.git@v0.4-rc --verbose
 pip install --install-option='--vec' --install-option='--gpu=cuda' --install-option='--mpi' git+https://github.com/arbor-sim/arbor.git@v0.4-rc --verbose
 
 # test out installation
-python ^C 'import arbor; print(arbor.__config__)'
+python -c 'import arbor; print(arbor.__config__)'
 
 # I get the following output:
 #   {'mpi': False, 'mpi4py': False, 'gpu': True, 'vectorize': True, 'version': '0.4', 'source': '2020-10-07 21:06:47 +0200 4a94032abe2925e462727400105c6c55ef4d87c5', 'arch': 'native'}
