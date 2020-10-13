@@ -5,7 +5,8 @@ We study the effect of moving the reduction code into the Arbor library, both on
 ### Design Propsals 
 We describe 3  approaches to reductions, focusing only on the total current (`vec_i`) to illustrate the methods, though this would also apply to the total conductances (`vec_g`), the ionic internal and external concentrations (`Xi` and `Xo`), and the ionic currents (`iX`).
 
-1. Present implementation: 
+**1. Present implementation:**
+
 A single `vec_i` that is read, modified and written for every mechanism. `vec_i` is not accessed in order.
 ```
 for every mechanism m
@@ -14,7 +15,8 @@ for every mechanism m
 ```
 Complexity: `num_mechanisms` * (cost(gather) + cost(scatter))
 
-2.  Split reduction from local current calculation #1:
+**2. Split reduction from local current calculation #1:**
+
 A `local_i` vector per mechanism that is written in order. The `local_i` vectors are merged and reduced into the main `vec_i` after all mechanism current updates are performed.
 ```
 for every mechanism m
@@ -26,7 +28,8 @@ for every mechanism m
 Complexity: `num_mechanisms` * cost(sequential_store) + cost(merge_reduce) + cost(scatter) + cost(gather)
 Memory overhead: sum(`num_cvs_per_mechanism`)
 
-3.  Split reduction from local current calculation #2:
+**3. Split reduction from local current calculation #2:**
+
 A `local_i`  vector for all the mechanisms (with size = sum(`num_cvs_per_mechanism`)) , that is written out of order. The mechanisms would write their contributions into the vector such that all current contributions per cv will be consecutive in memory. The `local_i` vector is then reduced in order into `vec_i`.
 ```
 for every mechanism m
@@ -47,13 +50,16 @@ If we hope not to improve performance but instead not too greatly impact it, the
 With both approaches (2) and (3), we need to implement a highly optimized reduction step because in all tests of the present approach (1), the reduction seems to happens for free.
 
 ### Approach (3) vectorization approaches:
-1. Vectorized reduction across CV:
+**1. Vectorized reduction across CV:**
+
 `local_i`  is stored as follows (assuming 2 mechanisms present on all compartments):
 ```
 i0,0 i1,0 i0,1 i1,1 i0,2 i1,2 ...  
 ```
 where `ix,y` is the contribution of mech `x` on cv `y` . We would use vector instructions to reduce `i0,0 i1,0` ; `i0,1 i1,1` and `i0,2 i1,2` separately.
- 2.  Smart vectorize, 1 lane per CV:
+
+** 2.  Smart vectorize, 1 lane per CV:**
+
 `local_i`  is stored as follows (assuming k mechanisms present on all compartments and a vector length (or warp size) of 4):
 ```
 i0,0 i0,1 i0,2 i0,3 | i1,0 i1,1 i1,2 i1,3 | ... | ik,0 ik,1 ik,2 ik,3 | i0,4, i0,5, i0,6, i0,7 | i1,4, i1,5, i1,6, i1,7 | ...
