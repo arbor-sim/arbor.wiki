@@ -58,7 +58,7 @@ i0,0 i1,0 i0,1 i1,1 i0,2 i1,2 ... 
 ```
 where `ix,y` is the contribution of mech `x` on cv `y` . We would use vector instructions to reduce `i0,0 i1,0` ; `i0,1 i1,1` and `i0,2 i1,2` separately.
 
-** 2.  Smart vectorize, 1 lane per CV:**
+**2.  Smart vectorize, 1 lane per CV:**
 
 `local_i`  is stored as follows (assuming k mechanisms present on all compartments and a vector length (or warp size) of 4):
 ```
