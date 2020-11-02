@@ -5,7 +5,7 @@
 - [X] The ability to query the names of mechanisms in a mechanism catalogue (C++ and Python wrappers)  #1199
 - [ ] Documentation updates
   - [ ] fix missing links
-  - [ ] more complex python examples
+  - [ ] more complex python examples in quickstart
 - [ ] Added support for using use-supplied Pybind11 and nlohmann/json libraries  #1198
 - [ ] Python wrapper extensions
   - [ ] Full support for sampling API on python side
