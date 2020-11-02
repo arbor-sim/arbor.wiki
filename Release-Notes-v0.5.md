@@ -1,6 +1,6 @@
 ## Release Notes for Arbor v0.5
 
-- [ ] Added a library for I/O operations related to model descriptions to the C++ library
+- [x] Added a library for I/O operations related to model descriptions to the C++ library
   - [X] SWC loaders for both Allen/SDK and NEURON styles #1190
 - [X] The ability to query the names of mechanisms in a mechanism catalogue (C++ and Python wrappers)  #1199
 - [ ] Documentation updates
