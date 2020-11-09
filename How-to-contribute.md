@@ -1,0 +1,57 @@
+# Contributing to Arbor
+
+First off, thank you for considering contributing to Arbor! It's people like you that
+make Arbor such a great tool. Feel welcome and read the following sections in order to
+know how to ask questions and how to work on something.
+
+## Types of contributions
+
+There are many ways to contribute: writing tutorials or blog posts, improving the
+documentation, submitting bug reports and feature requests or writing code which can be
+incorporated into Arbor itself.
+
+If you come across a bug in Arbor, please [file an issue on the GitHub issue tracker](https://github.com/arbor-sim/arbor/issues/new).
+You can attach files to issues. Data and bits of code that help to reproduce the issue
+are very welcome; they'll make it easier for Arbor developers to debug and fix your issue.
+
+The source for [the documentation](https://arbor.readthedocs.io) is found in the `/doc` subdirectory,
+C++ examples in `/example` and Python examples in `/python/example`. You can add yours in the same way
+you would contribute code, please see the "Github workflow" section.
+
+Please don't use the issue tracker for support questions. You can use the [Arbor Discussions](https://github.com/arbor-sim/arbor/discussions)
+page for this.
+
+## Github
+
+Arbor uses Git for version control and Github to host its code repository and nearly
+all of its infrastructure.
+
+* If you're not familiar with Git or Github, please have at look at
+[this introduction](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/set-up-git).
+* Make sure you have a [GitHub account](https://github.com/signup/free).
+
+### Start a discussion
+
+You can use the [Arbor Discussions](https://github.com/arbor-sim/arbor/discussions) to help other users of Arbor,
+or get help with you own simulations. Also, we're eager to discover what you're using Arbor for, so don't hesitate
+to share your Arbor simulations or publications!
+
+### Filing an issue
+
+If you have found a bug or problem in Arbor, or want to request a feature, you can use our
+[issue tracker](https://github.com/arbor-sim/arbor/issues). If you issue is not yet filed in the issue tracker,
+please do so and describe the problem, bug or feature as best you can. You can add supporting data, code or documents
+to help make your point.
+
+### Making a pull request
+
+See [[How to make, review and merge a PR|Merge PR]].
+
+## Get in touch
+
+You can reach out in the following ways:
+
+* [Discussions](https://github.com/arbor-sim/arbor/discussions). Any questions or remarks regarding using Arbor
+for your research are welcome.
+* [Slack](https://mcnest.slack.com). If you're interested in developing Arbor itself, you can visit our Slack.
+* [Email](mailto:arbor-sim@fz-juelich.de).
