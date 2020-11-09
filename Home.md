@@ -1,6 +1,6 @@
 Welcome to the Arbor wiki!
 
-## Process description
+## Procedures
 
 * [[How to contribute]]
 * [[How to make, review and merge a PR|Merge PR]]
