@@ -4,6 +4,7 @@ Welcome to the Arbor wiki!
 
 * [[How to contribute]]
 * [[How to make, review and merge a PR|Merge PR]]
+* [[How to make a release|Release-Notes-Template]]
 
 ## Development notes
 * [[Notes on options for symbolic manipulation in C++|Symbolic Algebra]] for ODE system analysis.
