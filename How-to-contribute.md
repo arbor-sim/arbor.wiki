@@ -7,7 +7,7 @@ know how to ask questions and how to work on something.
 ## Types of contributions
 
 There are many ways to contribute: writing tutorials or blog posts, improving the
-documentation, submitting bug reports and feature requests or writing code which can be
+documentation, helping other users, submitting bug reports and feature requests or writing code which can be
 incorporated into Arbor itself.
 
 If you come across a bug in Arbor, please [file an issue on the GitHub issue tracker](https://github.com/arbor-sim/arbor/issues/new).
@@ -42,6 +42,13 @@ If you have found a bug or problem in Arbor, or want to request a feature, you c
 [issue tracker](https://github.com/arbor-sim/arbor/issues). If you issue is not yet filed in the issue tracker,
 please do so and describe the problem, bug or feature as best you can. You can add supporting data, code or documents
 to help make your point.
+
+### Help solving an Issue
+
+If you want to help solve an issue, that's great! Issue labels can help you find an something that fits your
+expertise or interest, and if you're just getting start, you can look for the "good 1st issue" label. Don't
+hesitate to post a comment to the Issue if you want to ask clarifying questions. If you have implemented a fix,
+you can make a pull request.
 
 ### Making a pull request
 
