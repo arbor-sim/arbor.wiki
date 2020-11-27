@@ -1,17 +1,6 @@
 # Coding Guidelines
 
-The main development language of Arbor is C++11.
-Specifically, the aim is to use a subset of C++11 called _Modern C++_, which is a safe subset of C++11 and a set of best practices for its use.
-The C++11 standard added many significant new features to the language, effectively making a new language.
-Over time a set of best practices for using the new language, and the subsequent C++14 update, emerged.
-
-_Modern C++_ is summarized by a _Bjarne Stroustrup_
-
-```
-Within C++ is a smaller, simpler, safer language struggling to get out.
-```
-
-The term _Modern C++_ is quite loosely defined, and means different things to different people.
+The main development language of Arbor is C++.
 For Arbor we start with the community guidelines set out in the [C++ Core Guidelines](http://isocpp.github.io/CppCoreGuidelines/).
 These guidelines are quite generic, and only give loose guidelines for some important topics like variable naming and indentation.
 
@@ -22,10 +11,6 @@ This wiki will describe the specific extensions and differences to the C++ Core 
 - exceptions to the rules given in the Core Guidelines.
 - rules for the CMake build system and directory structure.
 - rules for external dependencies (e.g. Boost).
-
-### Why not C++14?
-
-Good question! We are going to upgrade from C++11 to C++14 in the near future.
 
 ## Code organisation
 
