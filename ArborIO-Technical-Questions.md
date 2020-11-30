@@ -1,0 +1,31 @@
+
+
+## Gap Junctions
+
+* Glomerular compartments for the IO (Starfish models). We must decide how to best implement the tiny ‘glomerular’ compartments that lodge both gap junctions and chemical synapses. Despite the fact that conductance would appear symmetrical (given that the proteins forming the gap junctions being of the same are for both cells), gap junctions are known to ‘rectify’. It is possible that glomerular morphology may help explain rectification. @Mario @Arbor @Pavia
+* Question to Arbor: what is the best way to define different functions for the gap junction conductances, so that they allow asymmetrical current flows (vs symmetrical)?
+* Help us determine the numerical issues with tiny compartments (stability, error control, tiny-signal aggregation in soma etc.). How will this affect Arbor solvers? How will it affect signaling across modeled neurons/cluster nodes?
+* What is the plan for activity dependent plasticity (Calcium dependent)?
+
+## Stochastic Sources
+
+1. We want to be able to generate conductance and current noise correctly and efficiently (Ohrstein-Uhlenbeck is only one type). We also want to specify ‘shared components’ of the noise sources. For instance, one compartment can receive from N noise sources each with its own coefficient. Arbor's guts matter much here. What are the overheads for this decision? @Arbor, @Christos, @Michele
+2. Arbor is probably ready for parallel RNG, but we need to specify the necessary changes regarding multiple GPUs.  @Christos, @Arbor
+  * For the implementation we must specify a tech details-invariant seeding strategy for a given model, if possible. (invariant wrt. multinode etc.)  @Christos, @Arbor
+3. Specify randomness quality, how to find correlations   @Michele, @Amo, @Arbor
+  * Run the validation protocol, automatically  @Michele, @Amo, @Arbor
+
+## MultiGPU port:
+
+* Need to understand Arbor internals to expose data representation, communication schemes (NEST style won’t do; scatter-gather more promising).
+* To devise an optimal multiGPU Arbor solution, we may need to (re)consider architectural aspects of Arbor, which may be beyond our expertise and/or beyond available time; especially in the case of GJs in the rest of the heterogeneous cerebellar network
+
+## Platform Considerations
+
+* *EBRAINS integration*:  As with the scaffold we want to run this model in EBRAINS. We need to make this simulation suite available to the community. *This is a deliverable*. How to deploy Arbor in EBRAINS with as much as possible access to powerful computational resources?                                                 
+* Model development / MULTI-GPU: Can we use Docker to deploy Arbor? And, on what (multiGPU) cluster?
+
+## Risks
+
+* We promised a cerebellum with an entire IO with 10000 Multicompartmental cells (up to 20 compartments, if using starfish) and gap-junctioned network with long simulations (up to 100s brain time). This adds to the scaffold.
+  * The scaffold has two versions, a fast and a slow one (multicompartmental). Currently the slow version of the scaffold has a total of 31,683 cells with among them a total of 3,394,024 compartments). To deliver on the promise above, we probably need a cerebellum scaffold that has EGLIF’s and binds to our Inferior Olivary multicompartmental cells. To Arbor: *Can we do this*?
