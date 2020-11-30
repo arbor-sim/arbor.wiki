@@ -11,3 +11,4 @@
   - [ ] Full support for sampling API on python side
   - [ ] placement interface for translation and rotation then querying of morphologies
 - [ ] Support for `cable_cell` serialization
+- [ ] STDP
