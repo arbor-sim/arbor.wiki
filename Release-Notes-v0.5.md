@@ -8,7 +8,7 @@
   - [ ] more complex python examples in quickstart
 - [ ] Added support for using use-supplied Pybind11 and nlohmann/json libraries  #1198
 - [ ] Python wrapper extensions
-  - [ ] Full support for sampling API on python side
+  - [x] Full support for sampling API on python side
   - [ ] placement interface for translation and rotation then querying of morphologies
 - [ ] Support for `cable_cell` serialization
 - [ ] STDP
