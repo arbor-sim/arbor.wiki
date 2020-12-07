@@ -7,6 +7,11 @@
 * Help us determine the numerical issues with tiny compartments (stability, error control, tiny-signal aggregation in soma etc.). How will this affect Arbor solvers? How will it affect signaling across modeled neurons/cluster nodes?
 * What is the plan for activity dependent plasticity (Calcium dependent)?
 
+#### Answers:
+* Arbor currently only supports linear gap junctions of the form `current = ggap*(v-vgap)`. We can add support for new rules, but we haven't yet discussed how best to enable that functionality. 
+* Does 'symmetric' gap junctions mean that charge is conserved between the 2 sides of the gap junction? i.e. the current added to one side is the negative of the current added to the other?  
+* What governs the conductance of a gap junction? Is it a function of the voltages `v` and `vgap`? Are there references that illustrate the different forms that the current and conductance calculation functions could have?
+
 ## Stochastic Sources
 
 1. We want to be able to generate conductance and current noise correctly and efficiently (Ohrstein-Uhlenbeck is only one type). We also want to specify ‘shared components’ of the noise sources. For instance, one compartment can receive from N noise sources each with its own coefficient. Arbor's guts matter much here. What are the overheads for this decision? @Arbor, @Christos, @Michele
@@ -19,6 +24,12 @@
 
 * Need to understand Arbor internals to expose data representation, communication schemes (NEST style won’t do; scatter-gather more promising).
 * To devise an optimal multiGPU Arbor solution, we may need to (re)consider architectural aspects of Arbor, which may be beyond our expertise and/or beyond available time; especially in the case of GJs in the rest of the heterogeneous cerebellar network
+
+#### Answers:
+* Regarding this comment:
+  >  NEST style won’t do; scatter-gather more promising
+  
+  Our current plan for implementing distributed gap junction is to use waveform relaxation, which is similar to how NEST implements gap junctions. Why has this been ruled out? If `scatter-gather` means a MPI communication between nodes at every integration step, this will likely severely affect performance. 
 
 ## Platform Considerations
 
