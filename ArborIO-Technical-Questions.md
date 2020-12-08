@@ -33,8 +33,17 @@
 
 ## Platform Considerations
 
-* *EBRAINS integration*:  As with the scaffold we want to run this model in EBRAINS. We need to make this simulation suite available to the community. *This is a deliverable*. How to deploy Arbor in EBRAINS with as much as possible access to powerful computational resources?                                                 
+* *EBRAINS integration*:  As with the scaffold we want to run this model in EBRAINS. We need to make this simulation suite available to the community. *This is a deliverable*. How to deploy Arbor in EBRAINS with as much as possible access to powerful computational resources?                                               
 * Model development / MULTI-GPU: Can we use Docker to deploy Arbor? And, on what (multiGPU) cluster?
+
+### Answers
+* I will recommend a method based on my preferences and things other people have done in the past (Thorsten).
+* You will need to have access to a HPC installation that ties in to EBRAINS and offers access via UNICORE. 
+* This means applying for a project with GPU resources at JSC, CSCS, or similar. We do not offer these as a part of EBRAINS by default (ie you will need to make a scientific case for being granting access). The best way is likely to go through ICEI. Recommendation at JSC: Apply for JUSUF (AMD + V100 + NVMe nodes), JURECA-DC (AMC + A100), or JUWELS (GPU: Intel + V100) (Booster: AMD + A100). At CSCS Piz Daint comes to mind. Note that the A100 is the much more exiting option. ;)
+* Next, set up a Jupyter Notebook on the EBRAINS wiki collab that drives the HPC cluster via UNICORE. Examples exists.
+* This can also be used to process results.
+* At JSC Singularity as a Container Service is supported and at CSCS Sarus is installed. Docker is not really a good option due to hardware pass-through. However, both options should be compatible with Docker files.
+* We can (at least) help setting up containers.
 
 ## Risks
 
