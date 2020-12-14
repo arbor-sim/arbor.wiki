@@ -8,15 +8,18 @@
 * What is the plan for activity dependent plasticity (Calcium dependent)?
 
 #### Answers:
-* Arbor currently only supports linear gap junctions of the form `current = ggap*(v-vgap)`. We can add support for new rules, but we haven't yet discussed how best to enable that functionality. 
+* Arbor currently only supports linear gap junctions of the form `current = ggap*(v-vgap)`. We can add support for new rules, but we haven't yet discussed how best to enable that functionality.
+
 ** For the current model we need to have arbitrary functions for ggap, particularly:  sigmoids, gaussians, rectifying functions. Note: parameters for these functions may vary on a gap basis. Our MATLAB model implements a gaussian function (fitted on real data).
 
 * Does 'symmetric' gap junctions mean that charge is conserved between the 2 sides of the gap junction? i.e. the current added to one side is the negative of the current added to the other?  
+
 ** current may not be conserved as in Eve Marder's paper below:
 [1] G. J. Gutierrez and E. Marder. Rectifying Electrical Synapses Can Affect the Influence of Synaptic Modulation on Output Pattern Robustness. The Journal of neuroscience : the official journal of the Society for Neuroscience, 33(32):13238 – 13248, 2013.
 
 
 * What governs the conductance of a gap junction? Is it a function of the voltages `v` and `vgap`? Are there references that illustrate the different forms that the current and conductance calculation functions could have?
+
 ** See ref above, and the one on which our implementation is based, below:
 [2] N. Schweighofer, K. Doya, and M. Kawato. Electrophysiological properties of inferior olive neurons: A compartmental model. Journal of Neurophysiology, 82(2):804 – 817, 1999.
 
