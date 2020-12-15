@@ -7,8 +7,8 @@
   - [ ] fix missing links
   - [ ] more complex python examples in quickstart
 - [ ] Added support for using use-supplied Pybind11 and nlohmann/json libraries  #1198 (PR under review: awaiting documentation changs)
-- [ ] Python wrapper extensions
+- [x] Python wrapper extensions
   - [x] Full support for sampling API on python side
-  - [ ] placement interface for translation and rotation then querying of morphologies (PR under review)
+  - [x] placement interface for translation and rotation then querying of morphologies (PR under review)
 - [x] Support for `cable_cell` read only interface and separate decor descriptions
 - [ ] STDP (PR up, being tested by partner)
