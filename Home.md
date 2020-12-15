@@ -1,11 +1,5 @@
 Welcome to the Arbor wiki!
 
-## Procedures
-
-* [[How to contribute]]
-* [[How to make, review and merge a PR|Merge PR]]
-* [[How to make a release|Release-Notes-Template]]
-
 ## Development notes
 * [[Notes on options for symbolic manipulation in C++|Symbolic Algebra]] for ODE system analysis.
 * Considerations on [[types of simulations|Simulation Classes]] for benchmarks and performance optimization.
