@@ -24,7 +24,7 @@ These notes enumerate the steps required every time we release a new version of 
 9. HBP internal admin
   - [Plus](https://plus.humanbrainproject.eu/components/2691/)
   - [TC Wiki](https://wiki.ebrains.eu/bin/view/Collabs/technical-coordination/EBRAINS%20components/Arbor/)
-  - [KG](https://kg.ebrains.eu/search/instances/Software/80d205a9-ffb9-4afe-90b8-2f12819950ec) - (reportedly unimportant, listed for completeness sake)
+  - [KG](https://kg.ebrains.eu/search/instances/Software/80d205a9-ffb9-4afe-90b8-2f12819950ec) - [Update howto](https://github.com/bweyers/HBPVisCatalogue/wiki/How-to-start-software-meta-data-curation%3F#update-curated-software).
   - Send an update to the folk in charge of HBP Twitter if we want to shout about it
 
 ## Python configuration
