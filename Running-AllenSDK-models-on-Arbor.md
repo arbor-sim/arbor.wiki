@@ -42,17 +42,17 @@ regions in the table below is implicitly derived from the
                soma   axon   apic   dend
   ------------ ------ ------ ------ ------
   pas          X      X      X      X
-  CaDynamics   X      X             
-  Ca~HVA~      X      X             
-  Ca~LVA~      X      X             
+  CaDynamics   X      X
+  Ca~HVA~      X      X
+  Ca~LVA~      X      X
   Ih           X             X      X
   Im~v2~                     X      X
-  K~T~                X             
-  Kd                  X             
-  Kv2like             X             
+  K~T~                X
+  Kd                  X
+  Kv2like             X
   Kv3~1~       X      X      X      X
   NaV          X      X      X      X
-  SK           X      X             
+  SK           X      X
 
 Porting the inputs
 ------------------
@@ -220,12 +220,14 @@ Results
 ### Arbor vs. NRN, without any modification (`full.swc`)
 
 Does not correspond (4 spikes vs. 5), due to modified axon in NRN but
-not Arbor. *allensdk_comparison/plot_full.png*
+not Arbor.
+
+![](allensdk_comparison/plot_full.png)
 
 ### Arbor vs. NRN, comment out l363-383 (`full.swc`)
 
 Corresponds (nearly), due to unmodified axon in both NRN and Arbor.
-*allensdk_comparison/plot_full_comment.png*
+![](allensdk_comparison/plot_full_comment.png)
 
 `full-no-axon.swc` (modified from AllenSDK: model axon removed, cylindrical 60um long axon added.)
 --------------------------------------------------------------------------------------------------
@@ -238,7 +240,9 @@ Axon of 0.25um radius in `full-no-axon.swc`
 
 ### Arbor vs. NRN, without any modification
 
-*allensdk_comparison/plot_full-no-axon-0.25um.png* Agrees nearly,
+![](allensdk_comparison/plot_full-no-axon-0.25um.png)
+
+Agrees nearly,
 AllenSDK truncated to 60um but that should not matter because the axon
 is already 60um long. Contrary to what the comments in the AllenSDK code
 claim, it seems in trunctation mode it actually replaces the axon as
@@ -247,13 +251,15 @@ last diameter encountered in the original axon.
 
 ### Arbor vs. NRN, comment out l363-383
 
-*allensdk_comparison/plot_full-no-axon-0.25um_comment.png* Agreement due
-to AllenSDK not truncating.
+![](allensdk_comparison/plot_full-no-axon-0.25um_comment.png)
+
+Agreement due to AllenSDK not truncating.
 
 ### Arbor vs. NRN, l122 set to stub
 
-*allensdk_comparison/plot_full-no-axon-0.25um_stub.png* Disagreement due
-to AllenSDK replacing with a 1um radius axon. The radius seems to have a
+![](allensdk_comparison/plot_full-no-axon-0.25um_stub.png)
+
+Disagreement due to AllenSDK replacing with a 1um radius axon. The radius seems to have a
 great effect.
 
 Axon of 1um radius in `full-no-axon.swc`
@@ -261,12 +267,18 @@ Axon of 1um radius in `full-no-axon.swc`
 
 ### Arbor vs. NRN, without any modification
 
-*allensdk_comparison/plot_full-no-axon-1um.png* Agreement.
+![](allensdk_comparison/plot_full-no-axon-1um.png)
+
+Agreement.
 
 ### Arbor vs. NRN, comment out l363-383
 
-*allensdk_comparison/plot_full-no-axon-1um_comment.png* Agreement.
+![](allensdk_comparison/plot_full-no-axon-1um_comment.png)
+
+Agreement.
 
 ### Arbor vs. NRN, l122 set to stub
 
-*allensdk_comparison/plot_full-no-axon-1um_stub.png* Near agreement.
+![](allensdk_comparison/plot_full-no-axon-1um_stub.png)
+
+Near agreement.
