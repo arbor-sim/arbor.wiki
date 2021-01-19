@@ -1,6 +1,3 @@
-```{=org}
-#+STARTUP: inlineimages
-```
 Process
 =======
 
@@ -120,38 +117,23 @@ Setting up `arbor`
 
 This is obsolete abd the naster branch can be used.
 
-```{=org}
-#+begin_example bash
 ```
 git clone <https://github.com/thorstenhater/arbor.git> --branch
 nmodl/allen cd arbor mkdir build cd build ccmake ..
 
 make install
-
-```{=org}
-#+end_example
 ```
 Setting up `neuron`
 -------------------
 
-```{=org}
-#+begin_example bash
 ```
 pip install neuron
-
-```{=org}
-#+end_example
 ```
 Setting up `allensdk`
 ---------------------
 
-```{=org}
-#+begin_example bash
 ```
 pip install allensdk
-
-```{=org}
-#+end_example
 ```
 ### Patching
 
@@ -172,16 +154,12 @@ pip install allensdk
 Running the Models
 ==================
 
-```{=org}
-#+begin_example bash
 ```
 git clone <https://github.com/thorstenhater/allen-models.git> cd
 allen-models cd model-491766131 nrnivmodl modfiles python model-nrn.py
 manifest.json
-
-```{=org}
-#+end_example
 ```
+
 -   dynamics and geometry can be swapped via symbolic links
 
     dynamics
