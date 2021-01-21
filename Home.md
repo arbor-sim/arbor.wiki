@@ -4,6 +4,7 @@ Welcome to the Arbor wiki!
 * [[Notes on options for symbolic manipulation in C++|Symbolic Algebra]] for ODE system analysis.
 * Considerations on [[types of simulations|Simulation Classes]] for benchmarks and performance optimization.
 * [[Proposed project source and installation directory layout]] for the Arbor source and post-install packaging
+* [[Testing and version management]]. Deprecation etc.
 
 ## Release notes
 * See the [[template|Release Notes Template]] for steps to follow when making releases.
