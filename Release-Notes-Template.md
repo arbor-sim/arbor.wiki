@@ -13,6 +13,7 @@ These notes enumerate the steps required every time we release a new version of 
 ### Release
 
 4. Tag and release: https://github.com/arbor-sim/arbor/releases
+5. push to git@gitlab.ebrains.eu:arbor-sim/arbor.git
 
 ### Post release
 
