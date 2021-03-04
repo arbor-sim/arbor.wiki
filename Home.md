@@ -7,5 +7,5 @@ Welcome to the Arbor wiki!
 * [[Testing and version management]]. Deprecation etc.
 
 ## Release notes
-* See the [[template|Release Notes Template]] for steps to follow when making releases.
+* See the [[Release Process]] for steps to follow when making releases.
 * The list of planned work for the latest release is available as a [[todo release notes|Release Notes v0.5]] here
