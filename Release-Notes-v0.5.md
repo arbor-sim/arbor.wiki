@@ -6,7 +6,7 @@
 - [x] Documentation updates
   - [x] fix missing links
   - [x] more complex python examples in quickstart
-- [ ] Added support for using use-supplied Pybind11 and nlohmann/json libraries  #1198 (PR under review: awaiting documentation changs)
+- [x] Added support for using use-supplied Pybind11 and nlohmann/json libraries  #1198 (PR under review: awaiting documentation changs)
 - [x] Python wrapper extensions
   - [x] Full support for sampling API on python side
   - [x] placement interface for translation and rotation then querying of morphologies (PR under review)

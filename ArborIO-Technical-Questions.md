@@ -70,4 +70,7 @@
 ## Risks
 
 * We promised a cerebellum with an entire IO with 10000 Multicompartmental cells (up to 20 compartments, if using starfish) and gap-junctioned network with long simulations (up to 100s brain time). This adds to the scaffold.
-  * The scaffold has two versions, a fast and a slow one (multicompartmental). Currently the slow version of the scaffold has a total of 31,683 cells with among them a total of 3,394,024 compartments). To deliver on the promise above, we probably need a cerebellum scaffold that has EGLIF’s and binds to our Inferior Olivary multicompartmental cells. To Arbor: *Can we do this*?
+* The scaffold has two versions, a fast and a slow one (multicompartmental). Currently the slow version of the scaffold has a total of 31,683 cells with among them a total of 3,394,024 compartments). To deliver on the promise above, we probably need a cerebellum scaffold that has EGLIF’s and binds to our Inferior Olivary multicompartmental cells. To Arbor: *Can we do this*?
+  * [Ben] These model sizes are modest.
+    * The 10,000 multicompartment IO model will fit on a single GPU comfortably, and might not be enough work to fully utilize one GPU from 2016. We would have to aim for something
+    * Similarly for the slow scaffold: 30k cells will fit on a handful of GPUs, and comfortably on a single GPU available in 2021. I would encourage aiming for much larger models if that is desirable.
