@@ -19,7 +19,7 @@ These notes enumerate the steps required every time we release a new version of 
 
 5. Upload new version to PyPi
   - TODO put the steps here, as soon as I figure them out again
-6. Update spack package [make PR against](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/arbor/package.py)
+6. Update spack package: [make PR here](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/arbor/package.py)
 7. Add release for citation on Zenodo
 8. Add tagged version of docs on ReadTheDocs
 9. HBP internal admin
