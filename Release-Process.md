@@ -13,13 +13,13 @@ These notes enumerate the steps required every time we release a new version of 
 ### Release
 
 4. Tag and release: https://github.com/arbor-sim/arbor/releases
-5. push to git@gitlab.ebrains.eu:arbor-sim/arbor.git
+5. [AUTOMATED](https://github.com/arbor-sim/arbor/blob/master/.github/workflows/ebrains.yml) push to git@gitlab.ebrains.eu:arbor-sim/arbor.git 
 
 ### Post release
 
 5. Upload new version to PyPi
   - TODO put the steps here, as soon as I figure them out again
-6. Update spack package
+6. Update spack package [make PR against](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/arbor/package.py)
 7. Add release for citation on Zenodo
 8. Add tagged version of docs on ReadTheDocs
 9. HBP internal admin
