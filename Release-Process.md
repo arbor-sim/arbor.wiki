@@ -2,13 +2,39 @@
 
 These notes enumerate the steps required every time we release a new version of Arbor.
 
-### Before release
+### Pre-release: update tags/versions and test
 
-1. Bump the `VERSION` file: https://github.com/arbor-sim/arbor/blob/master/VERSION
-2. Update Python/pip/PyPi metadata and scripts
+1. Create new temp-branch? v0.5.1-rc
+2. Bump the `VERSION` file: https://github.com/arbor-sim/arbor/blob/master/VERSION
+3. Update Python/pip/PyPi metadata and scripts
   - Update MANIFEST (required for PyPi step later): https://github.com/arbor-sim/arbor/blob/master/MANIFEST.in
   - also checkout `setup.cfg` and `setup.py`
-3. Double check all examples/tutorials/etc not covered by CI
+4. Double check all examples/tutorials/etc not covered by CI
+5. python setup.py sdist
+6. python -m venv env
+7. source env/bin/activate
+8. move tarball here and extract
+9. pip install --upgrade pip
+10. pip install numpy
+11. pip install ./arbor-0.5.1 --verbose
+12. python -c 'import arbor; print(arbor.__config__)'
+13. twine upload testpypi dist/* (have some testrepo)
+14. create _another_ venv: python -m venv env && source env/bin/activate
+15. pip install numpy
+14. pip install -i https://test.pypi.org/simple/ arbor==0.5.1 --verbose
+15. python -c 'import arbor; print(arbor.__config__)'
+
+### Pre-release 2
+
+1. Create/overwrite ciwheel-branch with the above branch, and push to Github.
+2. Collect artifact from GA run.
+3. twine upload testpypi dist/*
+4. Ask users to test the above.
+5. twine upload pypi dist/*
+6. create _another_ venv: python -m venv env && source env/bin/activate
+7. pip install numpy
+8. pip install -i https://test.pypi.org/simple/ arbor==0.5.1 --verbose
+9. python -c 'import arbor; print(arbor.__config__)'
 
 ### Release
 
