@@ -1,6 +1,3 @@
-Motivation
-==========
-
 Why a new DSL?
 --------------
 
@@ -8,19 +5,21 @@ Why a new DSL?
     like NeuroML/LEMS, NestML? Why and how?
 -   The currently used DSL, NMODL, doesn\'t have a very well defined
     syntax or semantics. It makes it difficult for users to write models
-    and developers to interpret them.
--   It is too general. It provides too many tools and features that
-    don\'t quite fit the needs of the users, which end up being misused.
+    and developers to interpret them. It is too general. It provides too
+    many tools and features that don\'t quite fit the needs of the users, 
+    which end up being misused.
 -   We need a well-defined, well-documented language that can model most
     mechanisms elegantly.
 -   We need a representation of mechanisms that is amenable to analysis
     and composition. (Preferably at runtime using an abstract enough
     level of the IR).
 
-Arblang:
---------
+Arblang
+-------
 
--   Arblang is a proposed DSL that aims to address the short-fallings of
+### Goals
+
+-   Arblang is a proposed DSL that aims to address the shortcomings of
     NMODL.
 -   It is a special-purpose language, with a declarative style.
 -   It should be restricted, structured and simple enough that it can be
@@ -39,10 +38,10 @@ Arblang:
     simulators, and it should be possible to translate Arblang to/from
     similar DSLs (eg: LEMS, NMODL, SBML)
 
-Key design concerns:
-====================
+### Key design concerns
 
-1.  Top Level:
+1.  Language Level:
+    -   How to interface with Arbor without using "magic" variables.
     -   How to represent ODEs, kinetic schemes, linear systems,
         synapses.
     -   How to define the mechanism state.
@@ -50,19 +49,18 @@ Key design concerns:
     -   How to capture state and current updates.
     -   How to represent units.
     -   How much programming flexibility is exposed to the user.
-    -   How do we select the correct solutions to the ODEs? How much
-        optimizations needs to be done before-hand?
+    -   How do we select the correct solutions to the ODEs. 
+2.  Compiler Level:
+    -   For now a black box that performs optimizations on a
+        well-defined IR.
+    -   A potential \'runtime system\' and \'standard libraries\'
+        -   Solver routines would live here.
     -   At what level of the representation lowering do we expose the
         ability to compose with other mechanisms.
     -   At what level do we translate the kinetic schemes/ODEs/linear
         systems etc to their analytical solution. Do we use inlined
         solutions or refer to external solver routines.
-2.  Middle Level:
-    -   For now a black box that performs optimizations on a
-        well-defined IR.
-    -   A potential \'runtime system\' and \'standard libraries\'
-        -   Solver routines would live here
-3.  Bottom Level:
+3.  Simulator Level:
     -   How to interface the generated C++ code with Arbor and other
         simulators? (Mechanism ABI)
     -   How to represent the output of the mechanism updates.
@@ -82,8 +80,7 @@ Key design concerns:
         -   Compiler and generated code become simpler
     -   How to perform back-end specific optimizations.
 
-The Compiler Pipeline
-=====================
+### The Compiler Pipeline
 
 1.  Parsing and Lexing
     -   Text to AST
@@ -114,8 +111,7 @@ The Compiler Pipeline
 7.  Backend selection and specific optimisation
 8.  Code Generation
 
-The Language:
-=============
+### The Language
 
 -   Has Declarative/functional semantics
     -   No (general?) recursion.
