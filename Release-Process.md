@@ -33,21 +33,21 @@ These notes enumerate the steps required every time we release a new version of 
 6. Collect artifact from GA run.
 7. twine upload -r testpypi dist/*
 8. Ask users to test the above, e.g.:
-    python -m venv env
-    source env/bin/activate
+    python -m venv env && source env/bin/activate
     pip install numpy
     pip install -i https://test.pypi.org/simple/ arbor==0.4.10
     python -c 'import arbor; print(arbor.__config__)'
 
 ### Release
 
+0. Make sure ciwheel passes tests, produced working wheels. Make sure tests on master also passed, and master == ciwheel
 1. Tag and release: https://github.com/arbor-sim/arbor/releases
   * on cmdline: git tag -a TAGNAME
   * git push origin TAGNAME
   * Go to [GH tags](https://github.com/arbor-sim/arbor/tags) and click "..." and "Create release"
   * Go through merged PRs to come up with a changelog
 2. Create tarball with `scripts/create_tarball ~/loc/of/arbor tagname outputfile`
-  * eg `scripts/create_tarball /full/path/to/arbor v0.5.1 ~/arbball.tar.gz`
+  * eg `scripts/create_tarball /full/path/to/arbor v0.5.1 ~/arbor-v0.5.1-full.tar.gz`
 3. [AUTOMATED](https://github.com/arbor-sim/arbor/blob/master/.github/workflows/ebrains.yml) push to git@gitlab.ebrains.eu:arbor-sim/arbor.git
 4. Download output of wheel action and extract (verify the wheels and source targz is in /dist)
 5. Verify wheel
@@ -63,10 +63,14 @@ These notes enumerate the steps required every time we release a new version of 
 
 ### Post release
 
-7. Update spack package [make PR here](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/arbor/package.py)
-8. Add release for citation on Zenodo
-9. Add tagged version of docs on ReadTheDocs
-10. HBP internal admin
+1. Update spack package
+  * first, update `spack/package.py`. The checksum of the targz is the sha256sum.
+  * Then, use the file to [make PR here](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/arbor/package.py)
+2. In the same PR with the update to `spack/package.py`, might as well bump `VERSION` file.
+3. Announce on our website
+4. Add release for citation on Zenodo, add new ID to docs
+5. Add tagged version of docs on ReadTheDocs (should happen automatically)
+6. HBP internal admin
   - [Plus](https://plus.humanbrainproject.eu/components/2691/)
   - [TC Wiki](https://wiki.ebrains.eu/bin/view/Collabs/technical-coordination/EBRAINS%20components/Arbor/)
   - [KG](https://kg.ebrains.eu/search/instances/Software/80d205a9-ffb9-4afe-90b8-2f12819950ec) - [Update howto](https://github.com/bweyers/HBPVisCatalogue/wiki/How-to-start-software-meta-data-curation%3F#update-curated-software).
