@@ -49,6 +49,7 @@ Now we need to load this file, in the GUI
     - hover segments to learn some details about the geometry
 ![](images/gui/cell-3d.png)
 ![](images/gui/viewport-options.png)
+
 # Defining Locations
 
 Now we are ready to continue work on the tutorial by setting up regions and locsets.
@@ -65,7 +66,8 @@ Keep track of the status icon changing state from ❔(empty) over ⚠️ (invali
 a ✔️(ok) as you type. You can hover your mouse over it to learn more.
 ![](images/gui/locset-error.png)
 
-When done zoom in to see a marker at the locset point(s). 
+Now, change the name from 'Locset 0' to 'midpoint', when done zoom in on the cell
+to see a marker at the locset point(s). 
 ![](images/gui/locset-ok.png)
 
 Note: If you have defined overlapping regions and locsets you can drag the definitions
@@ -76,4 +78,9 @@ parts.
 
 We are now done with 'Locations', switch to the 'Parameters' tab and assign `-40mV` under
 'Cable Cell Properties' > 'Default' > 'Membrane Potential'.
+![](images/gui/param-set-Vm.png)
 
+Next, expand the 'Mechanisms' > 'soma' tree and add a mechanism by clicking the '+' icon on
+the right and choosing 'hh' under the 'default' section from the combo box. You can expand
+this item further to take a look at the 'hh' mechanism's properties.
+![](images/gui/param-set-hh.png)
