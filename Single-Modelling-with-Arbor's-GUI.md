@@ -71,3 +71,8 @@ When done zoom in to see a marker at the locset point(s).
 Note: If you have defined overlapping regions and locsets you can drag the definitions
 to reorder them. That will change rendering order accordingly and allow you to see hidden
 parts.
+
+# Assigning Bio-physical Properties
+
+We are now done with 'Locations', switch to the 'Parameters' tab and assign `-40mV` under
+'Cable Cell Properties' > 'Default' > 'Membrane Potential'.
