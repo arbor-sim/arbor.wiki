@@ -35,5 +35,15 @@ Now we need to load this file, in the GUI
 - navigate to your file using the dialogue
 ![](images/gui/load-swc.png)
 - pick your file and click 'Load'
+  - if your file is among many others, you can filter for `.swc` only by choosing that suffix in 'Filter'
+  - SWC data has multiple interpretation, make sure the 'Flavor' selection is 'Neuron'
 - go to the cell window and take a look at your cell in 3D
+  - mouse wheel and +/- zoom the view
+  - pressing Shift brings up a rotation handle
+  - pressing Ctrl brings up a translation handle 
+  - right click the cell window to
+    - reset the camera
+    - manipulate the axes cross
+    - save a screenshot
+    - tweak the model rendering resolution, might help performance in complex views
 ![](images/gui/cell-3d.png)
