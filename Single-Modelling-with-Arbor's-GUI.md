@@ -11,6 +11,8 @@ https://github.com/thorstenhater/arbor-gui/releases/tag/v6.0.0alpha-2
 on a MacBook.
 
 Start the GUI and you should see a window like this
+![](images/gui-startup.png)
+
 
 # Define a Morphology
 
