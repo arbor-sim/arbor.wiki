@@ -77,10 +77,32 @@ parts.
 # Assigning Bio-physical Properties
 
 We are now done with 'Locations', switch to the 'Parameters' tab and assign `-40mV` under
-'Cable Cell Properties' > 'Default' > 'Membrane Potential'.
+'Cable Cell Properties' > 'Default' > 'Membrane Potential'. This set the initial value
+of the cell's membrane potential.
 ![](images/gui/param-set-Vm.png)
 
 Next, expand the 'Mechanisms' > 'soma' tree and add a mechanism by clicking the '+' icon on
 the right and choosing 'hh' under the 'default' section from the combo box. You can expand
 this item further to take a look at the 'hh' mechanism's properties.
 ![](images/gui/param-set-hh.png)
+With that, we have imbued the soma with Hodgekin-Huxley model behaviour and are almost ready
+to run the model.
+
+# Setting up the Simulation
+
+Again switch tabs, this time to 'Simulation'. Under 'End time' enter `20ms`.
+The expand 'Stimuli' and current clamp to the 'midpoint' locset by clicking '+'
+on the right.
+
+Note: if 'midpoint' had more than one point, multiple current source would be
+applied, but in this case we only have one.
+
+Expand the 'I Clamp 0' item and look for the 'Envelope' section. There, add
+a point at 10ms with 0.8nA and another at 12ms going back to 0nA. The result
+should look like this
+
+![](images/gui/sim-iclamp.png)
+
+One final step: click on 'Probes' and add a 'Voltage' probe to 'midpoint'
+ 
+![](images/gui/sim-probe.png)
