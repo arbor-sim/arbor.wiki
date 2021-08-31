@@ -66,7 +66,9 @@ Keep track of the status icon changing state from ❔(empty) over ⚠️ (invali
 a ✔️(ok) as you type. You can hover your mouse over it to learn more.
 ![](images/gui/locset-error.png)
 
-Now, change the name from 'Locset 0' to 'midpoint', when done zoom in on the cell
+The locset we just defined designates the center (0.5) of segment 0, which happens
+to be the soma. We can assign names to locsets to remember their use or definition.
+So, change the name from 'Locset 0' to 'midpoint', when done zoom in on the cell
 to see a marker at the locset point(s). 
 ![](images/gui/locset-ok.png)
 
@@ -104,5 +106,18 @@ should look like this
 ![](images/gui/sim-iclamp.png)
 
 One final step: click on 'Probes' and add a 'Voltage' probe to 'midpoint'
- 
+This will allow us to record the membrane potential at the soma's center.
+
 ![](images/gui/sim-probe.png)
+
+# Running Simulations and Getting Outputs
+
+Now click 'Run' at the top of the tab. Next switch from 'Cell' to 'Traces'
+on the right pane. Expand 'midpoint' on the right and select '0: Voltage'.
+You should now see this
+
+# Where to go from here
+You can play with the simulation you just made, but beforehand it might help
+the current state (except probes). To do that choose 'File' > 'Cable' > 'Save'.
+
+You can also attempt to expand this into the other tutorial. Good luck.
