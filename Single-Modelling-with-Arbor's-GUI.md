@@ -115,6 +115,10 @@ This will allow us to record the membrane potential at the soma's center.
 Now click 'Run' at the top of the tab. Next switch from 'Cell' to 'Traces'
 on the right pane. Expand 'midpoint' on the right and select '0: Voltage'.
 You should now see this
+![](images/gui/trace.png)
+
+Congratulations! This a complete simulation of a simple cell.
+Feedback welcome at https://gitter.im/arbor-sim/community.
 
 # Where to go from here
 You can play with the simulation you just made, but beforehand it might help
