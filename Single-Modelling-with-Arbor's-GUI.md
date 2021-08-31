@@ -13,7 +13,6 @@ on a MacBook.
 Start the GUI and you should see a window like this
 ![](images/gui/gui-startup.png)
 
-
 # Define a Morphology
 
 As we need a morphology that can be loaded from disk for use in the
@@ -31,7 +30,10 @@ need to do with it. Store this data as eg `soma.swc`.
 Now we need to load this file, in the GUI
 
 - click on 'File' in the top left
+![](images/gui/load-morph.png)
 - choose 'Morphology > Load'
 - navigate to your file using the dialogue
+![](images/gui/load-swc.png)
 - pick your file and click 'Load'
 - go to the cell window and take a look at your cell in 3D
+![](images/gui/cell-3d.png)
