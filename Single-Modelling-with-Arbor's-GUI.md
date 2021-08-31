@@ -48,7 +48,7 @@ Now we need to load this file, in the GUI
     - tweak the model rendering resolution, might help performance in complex views
     - hover segments to learn some details about the geometry
 ![](images/gui/cell-3d.png)
-
+![](images/gui/viewport-options.png)
 # Defining Locations
 
 Now we are ready to continue work on the tutorial by setting up regions and locsets.
