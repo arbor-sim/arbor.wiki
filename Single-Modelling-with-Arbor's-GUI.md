@@ -76,3 +76,4 @@ parts.
 
 We are now done with 'Locations', switch to the 'Parameters' tab and assign `-40mV` under
 'Cable Cell Properties' > 'Default' > 'Membrane Potential'.
+
