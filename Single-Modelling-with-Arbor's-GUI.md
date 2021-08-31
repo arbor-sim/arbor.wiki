@@ -46,4 +46,25 @@ Now we need to load this file, in the GUI
     - manipulate the axes cross
     - save a screenshot
     - tweak the model rendering resolution, might help performance in complex views
+    - hover segments to learn some details about the geometry
 ![](images/gui/cell-3d.png)
+
+# Defining Locations
+
+Now we are ready to continue work on the tutorial by setting up regions and locsets.
+On the left pane switch to the 'Locations' and expand the 'Regions' and 'Locset'
+All regions we need are defined, as we just have made a simple soma-only cell.
+However, to attach stimuli and probes we will need a locset. Click on the '+' right of
+'Locsets' to add one.
+
+Type in the following definition in the text box
+```
+(location 0 0.5)
+```
+Keep track of the status icon changing state from ❔(empty) over ⚠️ (invalid) to
+a ✔️(ok) as you type. You can hover your mouse over it to learn more.
+When done zoom in to see a marker at the locset point(s). 
+
+Note: If you have defined overlapping regions and locsets you can drag the definitions
+to reorder them. That will change rendering order accordingly and allow you to see hidden
+parts.
