@@ -63,7 +63,10 @@ Type in the following definition in the text box
 ```
 Keep track of the status icon changing state from ❔(empty) over ⚠️ (invalid) to
 a ✔️(ok) as you type. You can hover your mouse over it to learn more.
+![](images/gui/locset-error.png)
+
 When done zoom in to see a marker at the locset point(s). 
+![](images/gui/locset-ok.png)
 
 Note: If you have defined overlapping regions and locsets you can drag the definitions
 to reorder them. That will change rendering order accordingly and allow you to see hidden
