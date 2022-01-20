@@ -41,6 +41,7 @@ Apart from in-repo deps (JSON, Pybind), compiling Arbor depends on a C++ compile
 **Criteria**: upgrade to a new version if:
 * it is not more advanced than the version specified by [NEP 29](https://numpy.org/neps/nep-0029-deprecation_policy.html).
 * it is available as a `cray-python` version on Piz Daint
+* it is available on [labs.ebrains.eu](https://labs.ebrains.eu)
 * it is available in the supported Linuxes.
 
 ### CMake
