@@ -16,6 +16,7 @@ Apart from in-repo deps (JSON, Pybind), compiling Arbor depends on a C++ compile
 
 ## Problematic deps
 * [MPI4PY](https://pypi.org/project/mpi4py/). As of early 2021, last release (nov 2019) supports up to PY3.8.
+  * As of early 2022, Python 3.10 support is listed. No longer problematic?
 
 ## Dependencies
 
