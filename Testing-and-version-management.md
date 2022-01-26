@@ -11,7 +11,8 @@ Apart from in-repo deps (JSON, Pybind), compiling Arbor depends on a C++ compile
 * MacOS-latest-1
 * Cray programming environment on Piz Daint
 * Programming environment on Juwels Booster (**todo** CI at JSC)
-
+* (Some) Github Action venvs, see [list](https://github.com/actions/virtual-environments)
+* Manylinux containers. For compatibility of manylinux tags, see [here](https://github.com/pypa/manylinux#readme)
 
 
 ## Problematic deps
