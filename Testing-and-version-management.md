@@ -45,6 +45,8 @@ Apart from in-repo deps (JSON, Pybind), compiling Arbor depends on a C++ compile
 * it is available as a `cray-python` version on Piz Daint
 * it is available on [labs.ebrains.eu](https://labs.ebrains.eu)
     * The "New Release" of Ebrains defaults to Python 3.8
+* Our (eventual) Jupyter Notebook env
+  * Google Colab has Python 3.7
 * it is available in the supported Linuxes.
 
 ### CMake
