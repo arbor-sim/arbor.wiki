@@ -15,11 +15,11 @@ Apart from in-repo deps (JSON, Pybind), compiling Arbor depends on a C++ compile
 * Manylinux containers. For compatibility of manylinux tags, see [here](https://github.com/pypa/manylinux#readme)
 
 
+## Dependencies
+
 ## Problematic deps
 * [MPI4PY](https://pypi.org/project/mpi4py/). As of early 2021, last release (nov 2019) supports up to PY3.8.
   * As of early 2022, Python 3.10 support is listed. No longer problematic?
-
-## Dependencies
 
 ### GCC
 
@@ -28,6 +28,9 @@ Apart from in-repo deps (JSON, Pybind), compiling Arbor depends on a C++ compile
 **Criteria**: upgrade the new version if:
 * it is supported by the minimum version of CUDA.
 * it is available either by default or can be installed using standard package manager on the supported Linux versions.
+#### Note
+
+We've prohibited use of `std::fs`, despite being included in major compilers with C++17, on account of MacOS 10.14 not having the required syscall. We might lift this 
 
 ### CUDA
 
